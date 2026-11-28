@@ -211,6 +211,14 @@ h2{font-size:clamp(26px,4vw,38px);font-weight:800;text-align:center}
 .dimg img{position:absolute;width:50%;border-radius:8px;border:6px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.35)}
 .dimg img:first-child{right:6%;top:6px;transform:rotate(5deg);z-index:2}
 .dimg img:last-child{left:6%;top:34px;transform:rotate(-6deg)}
+/* CTAs entre seções */
+.ctabox{text-align:center;margin-top:40px}
+.ctabox .btn{min-width:min(420px,100%)}
+.ctasub{margin-top:12px;font-size:13.5px;color:var(--gray)}
+.ctasub .pc{font-weight:700}
+.ctabox.dark .ctasub{color:#CDE5D8}
+.ideas .ctabox.dark .ctasub{color:#B7C8E6}
+.previa .ctabox,.ideas .ctabox{position:relative}
 /* garantia */
 .guar{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:center;max-width:800px;margin:0 auto;background:#fff;border:2px dashed var(--green);border-radius:22px;padding:30px}
 .seal{width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE27A,#E0A818);display:grid;place-items:center;text-align:center;color:#3A2A00;font-weight:800;line-height:1;box-shadow:0 10px 24px rgba(200,150,0,.4),inset 0 0 0 5px rgba(255,255,255,.55)}
@@ -245,6 +253,11 @@ footer b{color:#fff}
 .sticky .p{color:#fff;font-size:12px;line-height:1.2}.sticky .p b{display:block;font-size:20px;color:var(--gold)}
 .sticky .btn{flex:1;padding:14px 12px;font-size:15px}
 
+@media(min-width:901px){
+  .sticky{display:flex;left:50%;right:auto;width:600px;border-radius:18px 18px 0 0;transform:translate(-50%,110%)}
+  .sticky.show{transform:translate(-50%,0)}
+  .sticky .p{font-size:13px}
+}
 @media(max-width:900px){
   section{padding:56px 0}
   .hero .wrap{grid-template-columns:1fr;text-align:center}
@@ -399,6 +412,7 @@ footer b{color:#fff}
       <div class="dimg"><img src="img/din_p62.jpg" alt="Página de dinâmicas de quebra-gelo" loading="lazy"><img src="img/din_p61.jpg" alt="Índice das 250 dinâmicas" loading="lazy"></div>
     </div>
   </div>
+  <div class="wrap">  <div class="ctabox"><a class="btn cta" href="#oferta">Quero os 27 jogos + 250 dinâmicas</a><p class="ctasub">27 jogos + 250 dinâmicas por R$ <span class="pc">15,90</span> &nbsp;•&nbsp; Download imediato</p></div></div>
 </section>
 
 <section class="previa" id="previa">
@@ -431,6 +445,7 @@ footer b{color:#fff}
         <figure class="pol"><img src="img/pg59.jpg" alt="Diploma de Campeão(ã)"><figcaption>Diploma de Campeão(ã)</figcaption></figure>
     </div>
   </div>
+  <div class="wrap">  <div class="ctabox dark"><a class="btn cta" href="#oferta">Quero jogar com a minha família</a><p class="ctasub">27 jogos + 250 dinâmicas por R$ <span class="pc">15,90</span> &nbsp;•&nbsp; Download imediato</p></div></div>
 </section>
 
 <section id="beneficios">
@@ -444,6 +459,7 @@ footer b{color:#fff}
       <div class="tagw"><div class="gt"><div class="ic">♻️</div><h3>Use todo ano</h3><p>O arquivo é seu: imprima de novo no próximo Natal e em qualquer reunião de família.</p></div></div>
     </div>
   </div>
+  <div class="wrap">  <div class="ctabox"><a class="btn cta" href="#oferta">Garantir o meu pacote agora</a><p class="ctasub">27 jogos + 250 dinâmicas por R$ <span class="pc">15,90</span> &nbsp;•&nbsp; Download imediato</p></div></div>
 </section>
 
 <section class="ideas">
@@ -459,6 +475,7 @@ footer b{color:#fff}
       <div class="post"><div class="stamp" aria-hidden="true">⛪</div><b>Igreja e comunidade</b><span>Cartas e dinâmicas para grupos grandes, com várias cópias impressas.</span></div>
     </div>
   </div>
+  <div class="wrap">  <div class="ctabox dark"><a class="btn cta" href="#oferta">Quero o Plano Completo</a><p class="ctasub">27 jogos + 250 dinâmicas por R$ <span class="pc">15,90</span> &nbsp;•&nbsp; Download imediato</p></div></div>
 </section>
 
 <section class="oferta" id="oferta">
@@ -517,6 +534,7 @@ footer b{color:#fff}
       </div>
     </div>
   </div>
+  <div class="wrap">  <div class="ctabox"><a class="btn cta" href="#oferta">Quero testar sem risco</a><p class="ctasub">27 jogos + 250 dinâmicas por R$ <span class="pc">15,90</span> &nbsp;•&nbsp; Download imediato</p></div></div>
 </section>
 
 <section id="faq" style="background:var(--cream)">
@@ -535,6 +553,7 @@ footer b{color:#fff}
       <details><summary>Posso revender ou compartilhar o arquivo?</summary><p>O material é para uso pessoal, familiar e educacional. Não é permitido revender, redistribuir ou compartilhar o arquivo.</p></details>
     </div>
   </div>
+  <div class="wrap">  <div class="ctabox"><a class="btn cta" href="#oferta">Quero o meu pacote agora</a><p class="ctasub">27 jogos + 250 dinâmicas por R$ <span class="pc">15,90</span> &nbsp;•&nbsp; Download imediato</p></div></div>
 </section>
 
 <section class="final">
@@ -578,6 +597,7 @@ const CONFIG = {
   $('#precoCompleto').textContent=CONFIG.precoCompleto; $('#precoS').textContent=CONFIG.precoCompleto; $('#precoJogos').textContent=CONFIG.precoJogos;
   var num=function(v){return parseFloat(v.replace(',','.'))}; $('#dif').textContent=(num(CONFIG.precoCompleto)-num(CONFIG.precoJogos)).toFixed(2).replace('.',',');
   $('#email').textContent=CONFIG.email; $('#ano').textContent=new Date().getFullYear();
+  document.querySelectorAll('.pc').forEach(function(e){e.textContent=CONFIG.precoCompleto});
   document.querySelectorAll('[data-g]').forEach(function(e){e.textContent=CONFIG.garantiaDias});
   // botões de compra: o hero e a barra fixa rolam até a oferta; o botão da oferta e o final vão ao checkout
   function link(sel,go){document.querySelectorAll(sel).forEach(function(a){a.setAttribute('href',go); if(go.indexOf('http')===0){a.setAttribute('target','_blank'); a.setAttribute('rel','noopener')}})}
