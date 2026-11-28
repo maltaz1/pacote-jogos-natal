@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pacote de Jogos de Natal: 27 jogos + 250 dinâmicas para a família</title>
+<meta name="description" content="27 jogos de Natal para imprimir + 250 dinâmicas para a família: bingo, quiz, verdade ou desafio, desenhe e adivinhe, amigo secreto e muito mais. Download imediato.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--
+  ============ CONFIGURAÇÃO (edite aqui) ============
+  Troque os 2 links de checkout (Completo e Jogos), os preços e o e-mail na constante CONFIG, no final deste arquivo.
+  Para o Pixel da Meta, cole o código no lugar indicado logo antes de </head> (veja o comentário no fim do <head>).
+-->
+<style>
+:root{
+  --night:#060D24; --navy:#0C1D45; --blue:#1B4478;
+  --red:#C8102E; --dred:#9C0D24; --green:#1F6B4A; --dgreen:#0F4A33;
+  --gold:#F5C938; --dgold:#C9A24B; --cream:#FFF8E6; --paper:#FFFDF6; --ink:#1A1F36; --gray:#5B6280;
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800;text-align:center}
+.lead{max-width:640px;margin:12px auto 0;text-align:center;color:var(--gray);font-size:17px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dred);background:#FFE9EC;border-radius:99px;padding:6px 14px;margin-bottom:14px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;font-weight:800;font-size:17px;letter-spacing:.02em;text-decoration:none;text-transform:uppercase;border:0;cursor:pointer;
+  padding:18px 34px;border-radius:14px;color:#3A2A00;background:linear-gradient(135deg,#FFE27A 0%,#F5C938 55%,#DDA81E 100%);
+  box-shadow:0 10px 28px rgba(245,201,56,.35),inset 0 -3px 0 rgba(0,0,0,.12);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(245,201,56,.5),inset 0 -3px 0 rgba(0,0,0,.12)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.red{color:#fff;background:linear-gradient(135deg,#E0213F,#B50F29);box-shadow:0 10px 26px rgba(200,16,46,.35),inset 0 -3px 0 rgba(0,0,0,.18)}
+.btn{flex-wrap:wrap;text-align:center;row-gap:2px}
+.btn small{display:block;flex-basis:100%;font-weight:500;font-size:12px;text-transform:none;letter-spacing:0;opacity:.8}
+
+/* barra de topo */
+.topbar{background:var(--red);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:9px 12px;letter-spacing:.02em;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px}
+.topbar b{font-weight:800;letter-spacing:.06em}
+.cd i{font-style:normal;display:inline-block;min-width:28px;background:rgba(0,0,0,.25);border-radius:6px;padding:1px 4px;margin:0 1px;font-weight:800;font-variant-numeric:tabular-nums}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:56px 0 80px;
+  background:radial-gradient(ellipse 80% 60% at 70% 20%,rgba(245,201,56,.14),transparent 60%),linear-gradient(180deg,#060D24 0%,#0C1D45 55%,#1B4478 100%)}
+.hero:before{content:"";position:absolute;inset:0;opacity:.7;
+  background-image:radial-gradient(1.5px 1.5px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 15%,#fff,transparent),radial-gradient(1px 1px at 72% 45%,#fff,transparent),radial-gradient(2px 2px at 88% 25%,#fff,transparent),radial-gradient(1px 1px at 20% 85%,#fff,transparent),radial-gradient(1.5px 1.5px at 65% 80%,#fff,transparent),radial-gradient(1px 1px at 92% 70%,#fff,transparent),radial-gradient(1px 1px at 42% 35%,#fff,transparent),radial-gradient(1.5px 1.5px at 8% 50%,#fff,transparent)}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh) translateX(30px)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,56px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.sub{margin-top:18px;font-size:18px;color:#D6E2F5;max-width:540px}
+.ticks{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 28px;font-size:14px;font-weight:600;color:#fff}
+.ticks span:before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#3A2A00;font-size:12px;margin-right:8px}
+.stats{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+.stats b{display:block;font-size:30px;font-weight:800;color:var(--gold);line-height:1}
+.stats span{font-size:12px;color:#B7C8E6;text-transform:uppercase;letter-spacing:.08em}
+.mock{position:relative;display:grid;place-items:center;min-height:440px}
+.mock .main{position:relative;z-index:3;width:min(300px,68%);border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 4px rgba(245,201,56,.55);transform:rotate(1.5deg)}
+.mock .side{position:absolute;width:min(190px,40%);border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:2}
+.mock .s1{left:-2%;top:12%;transform:rotate(-10deg)}
+.mock .s2{right:0;bottom:6%;transform:rotate(9deg)}
+.mock .glow{position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(245,201,56,.3),transparent 65%);z-index:1}
+.hills{position:absolute;left:0;right:0;bottom:-1px;height:40px;background:var(--paper);clip-path:ellipse(75% 100% at 50% 100%)}
+
+/* ===== pacote: cartões pendurados no pisca-pisca ===== */
+.pacote{background:radial-gradient(ellipse 70% 50% at 50% 0%,#FFF1CC,transparent 70%),var(--paper)}
+.hang{display:flex;justify-content:center;margin-top:34px}
+.pair{position:relative;flex:0 1 560px;display:flex;justify-content:space-around;padding-top:24px}
+.wire{position:absolute;left:0;top:0;width:100%;height:70px;overflow:visible;pointer-events:none;z-index:1}
+.wire path{fill:none;stroke:#2B3A2E;stroke-width:2.2;vector-effect:non-scaling-stroke}
+.bulb{position:absolute;width:10px;height:15px;margin:-2px 0 0 -5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;z-index:1;
+  background:var(--b);box-shadow:0 0 10px 3px var(--b);animation:tw 2.4s ease-in-out infinite;animation-delay:var(--dl)}
+.bulb:before{content:"";position:absolute;left:2px;top:-4px;width:6px;height:5px;border-radius:2px;background:#3B4A3F}
+@keyframes tw{50%{opacity:.35;box-shadow:0 0 3px 1px var(--b)}}
+.slot{position:relative;z-index:2;width:min(230px,44vw);padding-top:4px}
+.swing{transform-origin:50% 0;transform:rotate(var(--r));animation:sway 5s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes sway{50%{transform:rotate(calc(var(--r) * -0.6))}}
+.peg{position:absolute;left:50%;top:-16px;width:14px;height:34px;margin-left:-7px;z-index:5;border-radius:3px;
+  background:linear-gradient(90deg,#B98552,#E0B17A 45%,#A8743F);box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.peg:after{content:"";position:absolute;left:3px;right:3px;top:13px;height:5px;border-radius:2px;background:#8A8F98;box-shadow:inset 0 1px 0 #C8CDD4}
+.flip{position:relative;height:350px;perspective:1200px;cursor:pointer;outline:none}
+.flip .in{position:absolute;inset:0;transition:transform .7s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+@media(hover:hover){.slot:hover .swing{animation-play-state:paused}.flip:hover .in{transform:rotateY(180deg)}}
+.flip.on .in{transform:rotateY(180deg)}
+.flip:focus-visible .face{outline:3px solid var(--gold);outline-offset:3px}
+.face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+  box-shadow:0 22px 40px rgba(60,20,0,.22),0 2px 0 rgba(255,255,255,.8) inset}
+.front{background:linear-gradient(180deg,#FFFFFF,#FFF6E2);padding:14px;display:flex;flex-direction:column;border:1px solid #F0E2C0}
+.front .top{display:flex;justify-content:space-between;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#9A8F76}
+.front .art{margin-top:10px;flex:1;border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.35),transparent 60%),var(--c)}
+.front .art:before{content:"";position:absolute;inset:0;opacity:.55;background-image:radial-gradient(2px 2px at 20% 25%,#fff,transparent),radial-gradient(1.5px 1.5px at 75% 18%,#fff,transparent),radial-gradient(2px 2px at 60% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 30% 80%,#fff,transparent),radial-gradient(2px 2px at 88% 55%,#fff,transparent),radial-gradient(1.5px 1.5px at 10% 60%,#fff,transparent)}
+.front .art img{position:relative;width:78%;max-height:150px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.front h3{margin-top:12px;font-size:19px;font-weight:800;color:var(--ink)}
+.front .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.front .qt{white-space:nowrap;font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:99px;padding:4px 11px}
+.front .turn{font-size:11px;color:#9A8F76;display:flex;align-items:center;gap:5px}
+.front .turn:after{content:"↻";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px}
+.back{transform:rotateY(180deg);color:#fff;padding:18px 16px;background:linear-gradient(160deg,var(--c),var(--c2))}
+.back:before{content:"";position:absolute;inset:0;mix-blend-mode:soft-light;opacity:.9;
+  background:linear-gradient(115deg,transparent 20%,rgba(255,226,122,.9) 38%,rgba(255,255,255,.7) 46%,rgba(140,230,180,.6) 54%,transparent 72%);background-size:250% 250%;animation:foil 4s linear infinite}
+@keyframes foil{from{background-position:100% 0}to{background-position:-100% 0}}
+.back:after{content:"";position:absolute;inset:7px;border:1.5px dashed rgba(255,255,255,.45);border-radius:13px;pointer-events:none}
+.back>*{position:relative}
+.back .wm{position:absolute;right:-14px;bottom:-10px;width:110px;opacity:.28;filter:grayscale(.2) drop-shadow(0 4px 6px rgba(0,0,0,.3));pointer-events:none}
+.back h4{font-size:15px;font-weight:800;color:var(--h,var(--gold));text-transform:uppercase;letter-spacing:.06em;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.3)}
+.back ul{list-style:none;margin-top:8px}
+.back li{font-size:13px;padding:4px 0 4px 18px;position:relative;line-height:1.3}
+.back li:before{content:"★";position:absolute;left:0;top:4px;color:var(--h,var(--gold));font-size:11px}
+.hint{text-align:center;margin-top:30px;font-size:13px;color:var(--gray)}
+
+/* ===== prévia: carrossel automático ===== */
+.previa{position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse 60% 60% at 50% 0%,rgba(245,201,56,.12),transparent 70%),linear-gradient(180deg,#0F4A33,#0A3424)}
+.previa h2{color:#fff}.previa .lead{color:#CDE5D8}
+.previa:before{content:"";position:absolute;inset:0;opacity:.35;background-image:radial-gradient(2px 2px at 10% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 10%,#fff,transparent),radial-gradient(2px 2px at 70% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 15%,#fff,transparent),radial-gradient(2px 2px at 25% 90%,#fff,transparent),radial-gradient(1.5px 1.5px at 80% 85%,#fff,transparent)}
+.marquee{position:relative;margin-top:40px;overflow:hidden;padding:26px 0 30px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mtrack{display:flex;gap:30px;width:max-content;animation:mq 70s linear infinite}
+.marquee:hover .mtrack{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - 15px))}}
+.pol{flex:0 0 auto;width:230px;background:#fff;padding:10px 10px 12px;border-radius:6px;position:relative;
+  transform:rotate(var(--r,-2deg));box-shadow:0 18px 34px rgba(0,0,0,.4);transition:transform .3s}
+.pol:nth-child(3n+2){--r:2deg}.pol:nth-child(3n){--r:-1deg}
+.pol:hover{transform:rotate(0) scale(1.05)}
+.pol:before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;transform:rotate(-3deg);opacity:.92;
+  background:repeating-linear-gradient(-45deg,#C8102E 0 8px,#FFFFFF 8px 16px);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.pol img{width:100%;height:310px;object-fit:contain;background:#FFF8E6;border-radius:3px}
+.pol figcaption{text-align:center;margin-top:10px;font-weight:700;font-size:14px;color:var(--dred)}
+
+/* ===== benefícios: etiquetas de presente ===== */
+.tags{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:30px}
+.tagw{position:relative;padding-top:46px}
+.tagw:before{content:"";position:absolute;left:50%;top:0;width:2px;height:62px;margin-left:-1px;z-index:2;
+  background:repeating-linear-gradient(180deg,#C9A24B 0 5px,#EBD596 5px 9px)}
+.tagw:after{content:"";position:absolute;left:50%;top:-6px;width:26px;height:14px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle,#E0213F 40%,#9C0D24 41% 60%,transparent 61%)}
+.gt{position:relative;color:#fff;text-align:center;padding:40px 18px 26px;transform:rotate(var(--r,0));transform-origin:50% 0;transition:transform .35s;
+  background:var(--c);clip-path:polygon(22% 0,78% 0,100% 16%,100% 100%,0 100%,0 16%);border-radius:0 0 14px 14px;filter:drop-shadow(0 14px 18px rgba(60,20,0,.18))}
+.tagw:nth-child(odd) .gt{--c:linear-gradient(170deg,#D81B3A,#A60E27);--r:-2deg}
+.tagw:nth-child(even) .gt{--c:linear-gradient(170deg,#25805A,#155A3D);--r:2deg}
+.tagw:hover .gt{transform:rotate(0) translateY(-3px)}
+.gt:before{content:"";position:absolute;left:50%;top:14px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--paper);box-shadow:inset 0 2px 3px rgba(0,0,0,.35),0 0 0 3px rgba(255,255,255,.35)}
+.gt:after{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(255,255,255,.5);clip-path:polygon(21% 0,79% 0,100% 16%,100% 100%,0 100%,0 16%);border-radius:0 0 9px 9px;pointer-events:none}
+.gt .ic{width:58px;height:58px;margin:4px auto 12px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:28px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.gt h3{font-size:17px;font-weight:800}
+.gt p{font-size:14px;margin-top:8px;color:rgba(255,255,255,.9)}
+
+/* ===== onde usar: cartões-postais do Polo Norte ===== */
+.ideas{background:var(--night);color:#fff;position:relative;overflow:hidden}
+.ideas h2{color:#fff}
+.ideas .lead{color:#B7C8E6}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
+.post{position:relative;color:var(--ink);background:#FFF8E6;padding:22px 92px 22px 22px;border-radius:4px;min-height:140px;
+  border:7px solid transparent;border-image:repeating-linear-gradient(-45deg,#C8102E 0 9px,#FFF8E6 9px 15px,#1F6B4A 15px 24px,#FFF8E6 24px 30px) 7;
+  transform:rotate(var(--r,-1deg));box-shadow:0 16px 30px rgba(0,0,0,.4);transition:transform .3s}
+.post:nth-child(even){--r:1.2deg}
+.post:hover{transform:rotate(0) translateY(-4px)}
+.post b{display:block;color:var(--dred);font-size:17px;margin-bottom:6px;line-height:1.2}
+.post span{font-size:14px;color:#4A4F66}
+.stamp{position:absolute;right:12px;top:12px;width:56px;height:66px;background:#fff;display:grid;place-items:center;font-size:28px;
+  outline:2px dashed #D9C9A0;outline-offset:-5px;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.stamp:after{content:"";position:absolute;left:-12px;top:42px;width:34px;height:34px;border-radius:50%;border:2px solid rgba(156,13,36,.35);
+  background:repeating-linear-gradient(0deg,transparent 0 6px,rgba(156,13,36,.25) 6px 7px)}
+
+/* oferta */
+.oferta{background:linear-gradient(180deg,#FFF8E6,#FFE7A8)}
+.offer{max-width:560px;margin:38px auto 0;background:#fff;border-radius:22px;border:3px solid var(--gold);box-shadow:0 24px 60px rgba(120,80,0,.25);overflow:hidden}
+.offer .tag{background:linear-gradient(135deg,var(--red),var(--dred));color:#fff;text-align:center;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:10px}
+.offer .in{padding:28px 26px 30px}
+.offer h3{font-size:24px;font-weight:800;text-align:center}
+.price{text-align:center;margin:14px 0 6px}
+.price .de{color:var(--gray);text-decoration:line-through;font-size:16px}
+.price .por{font-size:54px;font-weight:800;color:var(--dgreen);line-height:1.1}
+.price .por small{font-size:22px;font-weight:700;vertical-align:top;margin-right:4px}
+.price .un{font-size:13px;color:var(--gray)}
+.inc{list-style:none;margin:20px 0 24px}
+.inc li{padding:9px 0 9px 34px;position:relative;font-size:15px;border-bottom:1px solid #F3ECD8}
+.inc li:before{content:"✓";position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.offer .btn{width:100%;font-size:18px}
+.secure{text-align:center;font-size:12px;color:var(--gray);margin-top:12px}
+
+/* dois planos */
+.plans{display:grid;grid-template-columns:.85fr 1fr;gap:26px;align-items:center;max-width:900px;margin:38px auto 0}
+.plans .offer{margin:0;max-width:none}
+.offer.basic{border:2px solid #E3D9C6;box-shadow:0 12px 30px rgba(120,80,0,.12)}
+.offer.basic .tag{background:#5B6280}
+.offer.best{transform:scale(1.03)}
+.psub{text-align:center;color:var(--gray);font-size:14px;margin-top:4px}
+.offer.basic .price .por{font-size:44px;color:var(--ink)}
+.inc li.no{color:#A9A39A;text-decoration:line-through}
+.inc li.no:before{content:"✕";background:#D9D3C7}
+.btn.ghost{width:100%;background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:none}
+.btn.ghost:hover{background:#FFF8E6}
+/* bloco das dinâmicas */
+.dinbox{margin:44px auto 0;max-width:960px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;color:#fff;
+  background:linear-gradient(135deg,#0F4A33,#1F6B4A);border:3px solid var(--gold);border-radius:22px;padding:30px;box-shadow:0 20px 44px rgba(15,74,51,.3)}
+.dbadge{display:inline-block;background:var(--gold);color:#3A2A00;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:5px 12px}
+.dinbox h3{font-size:30px;font-weight:800;margin-top:10px;color:#fff}
+.dinbox p{margin-top:8px;color:#D9EFE3}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{font-size:12.5px;font-weight:600;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:5px 11px}
+.dimg{position:relative;height:300px}
+.dimg img{position:absolute;width:50%;border-radius:8px;border:6px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.dimg img:first-child{right:6%;top:6px;transform:rotate(5deg);z-index:2}
+.dimg img:last-child{left:6%;top:34px;transform:rotate(-6deg)}
+/* garantia */
+.guar{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:center;max-width:800px;margin:0 auto;background:#fff;border:2px dashed var(--green);border-radius:22px;padding:30px}
+.seal{width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE27A,#E0A818);display:grid;place-items:center;text-align:center;color:#3A2A00;font-weight:800;line-height:1;box-shadow:0 10px 24px rgba(200,150,0,.4),inset 0 0 0 5px rgba(255,255,255,.55)}
+.seal b{font-size:44px;display:block}.seal span{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.guar h2{text-align:left;font-size:28px}
+.guar p{margin-top:10px;color:#3C4260}
+
+/* faq */
+.faq{max-width:760px;margin:36px auto 0}
+details{background:#fff;border:1px solid #EADFC4;border-radius:14px;margin-bottom:12px;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:18px 54px 18px 20px;font-weight:600;font-size:16px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700}
+details[open] summary:after{content:"–"}
+details[open] summary{color:var(--dred)}
+details p{padding:0 20px 18px;color:#3C4260;font-size:15px}
+
+/* final */
+.final{position:relative;overflow:hidden;color:#fff;text-align:center;background:linear-gradient(180deg,#0C1D45,#060D24)}
+.final h2{color:#fff;font-size:clamp(28px,4.4vw,44px)}
+.final h2 em{font-style:normal;color:var(--gold)}
+.final p{max-width:560px;margin:14px auto 28px;color:#C6D6F0;font-size:17px}
+.final .wrap{position:relative}
+
+footer{background:#030816;color:#8FA0C4;font-size:13px;padding:40px 0 100px}
+footer .wrap{display:grid;gap:10px;text-align:center}
+footer b{color:#fff}
+
+/* barra fixa mobile */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(6,13,36,.96);backdrop-filter:blur(6px);padding:10px 14px;display:none;align-items:center;gap:12px;box-shadow:0 -6px 20px rgba(0,0,0,.35);transform:translateY(100%);transition:transform .25s}
+.sticky.show{transform:none}
+.sticky .p{color:#fff;font-size:12px;line-height:1.2}.sticky .p b{display:block;font-size:20px;color:var(--gold)}
+.sticky .btn{flex:1;padding:14px 12px;font-size:15px}
+
+@media(max-width:900px){
+  section{padding:56px 0}
+  .hero .wrap{grid-template-columns:1fr;text-align:center}
+  .hero p.sub{margin-left:auto;margin-right:auto}
+  .ticks,.stats{justify-content:center}
+  .mock{min-height:380px;order:-1}
+  .guar{grid-template-columns:1fr;text-align:center}.guar h2{text-align:center}.seal{margin:0 auto}
+  .sticky{display:flex}
+  .plans{grid-template-columns:1fr;max-width:520px}.offer.best{order:-1;transform:none}
+  .dinbox{grid-template-columns:1fr;padding:24px 20px}.dimg{height:260px;max-width:340px;width:100%;margin:0 auto}
+  .tags{grid-template-columns:repeat(2,1fr);row-gap:10px}
+  .posts{grid-template-columns:1fr 1fr}
+  .hang{flex-direction:column;align-items:center;gap:10px}
+  .pair{width:100%;flex-basis:auto}
+}
+@media(max-width:560px){
+  .btn{width:100%}
+  .hero{padding-top:36px}
+  .tags{grid-template-columns:1fr 1fr;gap:14px}
+  .gt{padding:36px 12px 20px}.gt p{font-size:13px}.gt h3{font-size:15px}
+  .posts{grid-template-columns:1fr}
+  .flip{height:340px}
+  .front h3{font-size:16px}.front .turn span{display:none}
+  .back{padding:16px 12px}.back li{font-size:12px;padding:3px 0 3px 15px}.back h4{font-size:13px}
+  .pol{width:190px}.pol img{height:256px}
+}
+
+@media(max-width:900px){.mock .s1{left:3%}.mock .s2{right:3%}}
+@media(max-width:420px){
+  .btn{padding:16px 18px;font-size:16px}
+  .pair div.slot:nth-of-type(1) .swing{--r:-1deg!important}.pair div.slot:nth-of-type(2) .swing{--r:1deg!important}
+  .flip{height:384px}.back li{font-size:11.5px;padding:3px 0 3px 14px}.back .wm{width:80px}
+  .front{padding:11px}.front .top{font-size:9px}.front .turn{display:none}.front .row{justify-content:center}
+  .front h3{text-align:center}
+  .offer .in{padding:24px 18px 26px}.price .por{font-size:46px}
+  .guar{padding:24px 18px}
+  .post{padding:20px 78px 20px 18px}
+}
+@media(max-width:374px){
+  .tags{grid-template-columns:1fr;max-width:270px;margin-left:auto;margin-right:auto}
+  .slot{width:42vw}.flip{height:400px}
+  .hero h1{font-size:31px}
+  .mock{min-height:330px}
+}
+@media(prefers-reduced-motion:reduce){.snow{display:none}html{scroll-behavior:auto}}
+</style>
+<!-- META PIXEL: cole aqui o código do seu Pixel (Meta Pixel Code) -->
+</head>
+<body>
+
+<div class="topbar"><b>⏳ OFERTA LIMITADA DE NATAL</b><span class="cd-wrap">termina em <span class="cd" id="cd"><i id="cdD">00</i>d <i id="cdH">00</i>h <i id="cdM">00</i>m <i id="cdS">00</i>s</span></span></div>
+
+<header class="hero" id="topo">
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" style="background:rgba(245,201,56,.16);color:var(--gold)">★ PDF para imprimir • Natal em família</span>
+      <h1><em>27 jogos + 250 dinâmicas</em> de Natal para a família toda brincar junta</h1>
+      <p class="sub">Bingo, dominó, quiz, verdade ou desafio, desenhe e adivinhe e muito mais, além de 250 dinâmicas prontas para a ceia, o amigo secreto e a festa da escola. Baixe, imprima e transforme o Natal em risadas, de crianças a avós.</p>
+      <div class="ticks"><span>Download imediato</span><span>Pagamento único</span><span>Garantia de <b data-g>7</b> dias</span></div>
+      <a class="btn cta" href="#oferta">Quero o meu pacote <small>Chega em seu e-mail em minutos</small></a>
+      <div class="stats">
+        <div><b>27</b><span>jogos</span></div>
+        <div><b>250</b><span>dinâmicas</span></div>
+      </div>
+    </div>
+    <div class="mock" aria-hidden="false">
+      <div class="glow"></div>
+      <img class="side s1" src="img/pg4.jpg" alt="Cartelas de bingo de Natal" loading="lazy">
+      <img class="main" src="img/cover.jpg" alt="Capa do Pacote de Jogos de Natal">
+      <img class="side s2" src="img/pg28.jpg" alt="Labirinto de Natal" loading="lazy">
+    </div>
+  </div>
+  <div class="hills"></div>
+</header>
+
+<section id="pacote" class="pacote">
+  <div class="wrap">
+    <div style="text-align:center"><span class="eyebrow">O que vem no pacote</span></div>
+    <h2>Um jogo para cada momento da noite</h2>
+    <p class="lead">Quatro categorias organizadas por tipo de brincadeira, com sumário para você achar tudo rápido.</p>
+    <div class="hang">
+      <div class="pair">
+        <div class="slot"><div class="swing" style="--r:-3deg;--d:0s">
+          <span class="peg"></span>
+          <div class="flip" tabindex="0" role="button" aria-label="Jogos de mesa: ver a lista de jogos" style="--c:#C8102E;--c2:#7E0A1E">
+            <div class="in">
+              <div class="face front">
+                <div class="top"><span>Nº 01</span><span>Mesa</span></div>
+                <div class="art"><img src="img/ch_santa.png" alt=""></div>
+                <h3>Jogos de mesa</h3>
+                <div class="row"><span class="qt">6 jogos</span><span class="turn"><span>Vire</span></span></div>
+              </div>
+              <div class="face back"><img class="wm" src="img/ch_santa.png" alt=""><h4>Jogos de mesa</h4><ul><li>Bingo com 16 cartelas</li><li>Dominó com 28 peças</li><li>Trilha com dado</li><li>Memória com 12 pares</li><li>Mico com 26 cartas + o Mico</li><li>Jogo da Velha</li></ul></div>
+            </div>
+          </div>
+        </div></div>
+        <div class="slot"><div class="swing" style="--r:2.5deg;--d:-1.3s">
+          <span class="peg"></span>
+          <div class="flip" tabindex="0" role="button" aria-label="Papel e lápis: ver a lista de jogos" style="--c:#1F6B4A;--c2:#0C3A27">
+            <div class="in">
+              <div class="face front">
+                <div class="top"><span>Nº 02</span><span>Papel</span></div>
+                <div class="art"><img src="img/el_tree.png" alt=""></div>
+                <h3>Papel e lápis</h3>
+                <div class="row"><span class="qt">9 jogos</span><span class="turn"><span>Vire</span></span></div>
+              </div>
+              <div class="face back"><img class="wm" src="img/el_tree.png" alt=""><h4>Papel e lápis</h4><ul><li>Caça-palavras em 3 níveis</li><li>Palavras cruzadas</li><li>Palavras embaralhadas</li><li>Sudoku com figuras</li><li>Labirintos (fácil a difícil)</li><li>Ligue os pontos</li><li>Jogo dos 7 erros</li><li>Qual é a sombra?</li><li>Quantos tem?</li></ul></div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+      <div class="pair">
+        <div class="slot"><div class="swing" style="--r:-2deg;--d:-2.6s">
+          <span class="peg"></span>
+          <div class="flip" tabindex="0" role="button" aria-label="Em grupo: ver a lista de jogos" style="--c:#2F6FA3;--c2:#163E63">
+            <div class="in">
+              <div class="face front">
+                <div class="top"><span>Nº 03</span><span>Família</span></div>
+                <div class="art"><img src="img/ch_snowman.png" alt=""></div>
+                <h3>Em grupo</h3>
+                <div class="row"><span class="qt">12 jogos</span><span class="turn"><span>Vire</span></span></div>
+              </div>
+              <div class="face back"><img class="wm" src="img/ch_snowman.png" alt=""><h4>Em grupo</h4><ul><li>Quiz com 20 perguntas</li><li>Mímica, Desafios e Quem sou eu?</li><li>Verdade ou Desafio</li><li>Desenhe e Adivinhe</li><li>Encontre Alguém Que...</li><li>Duas Verdades e Uma Mentira</li><li>Prêmios da Família</li><li>Carta para o Próximo Natal</li><li>Caça ao tesouro e Amigo secreto</li></ul></div>
+            </div>
+          </div>
+        </div></div>
+        <div class="slot"><div class="swing" style="--r:3deg;--d:-3.9s">
+          <span class="peg"></span>
+          <div class="flip" tabindex="0" role="button" aria-label="Extras: ver a lista de jogos" style="--c:#C9A24B;--c2:#7A5A12;--h:#fff">
+            <div class="in">
+              <div class="face front">
+                <div class="top"><span>Nº 04</span><span>Bônus</span></div>
+                <div class="art"><img src="img/el_star.png" alt=""></div>
+                <h3>Extras</h3>
+                <div class="row"><span class="qt">5 extras</span><span class="turn"><span>Vire</span></span></div>
+              </div>
+              <div class="face back"><img class="wm" src="img/el_star.png" alt=""><h4>Extras</h4><ul><li>8 desenhos para colorir</li><li>Cartinha ao Papai Noel</li><li>Diploma de Campeão(ã)</li><li>Gabaritos de todos os jogos</li><li>Sumário e guia de uso</li></ul></div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+    <p class="hint">Passe o mouse ou toque em um cartão para ver os jogos de cada categoria</p>
+    <div class="dinbox">
+      <div class="dtxt">
+        <span class="dbadge">Plano Completo</span>
+        <h3>+ 250 dinâmicas de Natal</h3>
+        <p>10 categorias com 25 dinâmicas cada. Todas trazem o número de pessoas, o tempo, o material e o passo a passo para jogar.</p>
+        <div class="chips"><span>Quebra-gelo</span><span>Na mesa da ceia</span><span>Adivinhação e mímica</span><span>Música e dança</span><span>Gincana</span><span>Desafios de 1 minuto</span><span>Para as crianças</span><span>Memória e raciocínio</span><span>Emoção e gratidão</span><span>Amigo secreto</span></div>
+      </div>
+      <div class="dimg"><img src="img/din_p62.jpg" alt="Página de dinâmicas de quebra-gelo" loading="lazy"><img src="img/din_p61.jpg" alt="Índice das 250 dinâmicas" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="previa" id="previa">
+  <div class="wrap">
+    <h2>Brincadeiras para a família toda jogar junta</h2>
+    <p class="lead">Imagens reais do material: verdade ou desafio, desenhe e adivinhe, prêmios da família e muito mais, prontos para imprimir em A4.</p>
+  </div>
+  <div class="marquee" aria-label="Prévia das páginas do pacote">
+    <div class="mtrack" id="mtrack">
+        <figure class="pol"><img src="img/fam_p52.jpg" alt="Verdade ou Desafio"><figcaption>Verdade ou Desafio</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p55.jpg" alt="Desenhe e Adivinhe"><figcaption>Desenhe e Adivinhe</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p57.jpg" alt="Prêmios da Família"><figcaption>Prêmios da Família</figcaption></figure>
+        <figure class="pol"><img src="img/din_p61.jpg" alt="250 Dinâmicas de Natal"><figcaption>250 Dinâmicas de Natal</figcaption></figure>
+        <figure class="pol"><img src="img/din_p62.jpg" alt="Dinâmicas de quebra-gelo"><figcaption>Dinâmicas: Quebra-gelo</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p50.jpg" alt="Encontre Alguém Que..."><figcaption>Encontre Alguém Que...</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p49.jpg" alt="Duas Verdades e Uma Mentira"><figcaption>Duas Verdades e Uma Mentira</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p41.jpg" alt="Mímica de Natal"><figcaption>Mímica de Natal</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p53.jpg" alt="Cartas de Desafio"><figcaption>Cartas de Desafio</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p58.jpg" alt="Carta para o Próximo Natal"><figcaption>Carta para o Próximo Natal</figcaption></figure>
+        <figure class="pol"><img src="img/din_p92.jpg" alt="Dinâmicas para as crianças"><figcaption>Dinâmicas: Crianças</figcaption></figure>
+        <figure class="pol"><img src="img/din_p102.jpg" alt="Dinâmicas de gratidão"><figcaption>Dinâmicas: Gratidão</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p56.jpg" alt="Votação dos Prêmios"><figcaption>Votação dos Prêmios</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p37.jpg" alt="Quiz de Natal"><figcaption>Quiz de Natal</figcaption></figure>
+        <figure class="pol"><img src="img/pg4.jpg" alt="Bingo de Natal"><figcaption>Bingo de Natal</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p54.jpg" alt="Placar do Desenhe e Adivinhe"><figcaption>Placar do Desenhe e Adivinhe</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p47.jpg" alt="Amigo Secreto"><figcaption>Amigo Secreto</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p59.jpg" alt="Selos da Cápsula do Tempo"><figcaption>Selos da Cápsula do Tempo</figcaption></figure>
+        <figure class="pol"><img src="img/pg9.jpg" alt="Dominó de Natal"><figcaption>Dominó de Natal</figcaption></figure>
+        <figure class="pol"><img src="img/pg50.jpg" alt="Para Colorir"><figcaption>Para Colorir</figcaption></figure>
+        <figure class="pol"><img src="img/pg59.jpg" alt="Diploma de Campeão(ã)"><figcaption>Diploma de Campeão(ã)</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="beneficios">
+  <div class="wrap">
+    <h2>Pensado para facilitar a sua celebração</h2>
+    <p class="lead">Sem preparo, sem pesquisa e sem complicação.</p>
+    <div class="tags">
+      <div class="tagw"><div class="gt"><div class="ic">🖨️</div><h3>Pronto para imprimir</h3><p>Todas as páginas em A4. É só baixar, imprimir e recortar nas linhas pontilhadas.</p></div></div>
+      <div class="tagw"><div class="gt"><div class="ic">👨‍👩‍👧‍👦</div><h3>Para todas as idades</h3><p>Jogos simples para os pequenos e desafios para jovens e adultos, na mesma mesa.</p></div></div>
+      <div class="tagw"><div class="gt"><div class="ic">⏱️</div><h3>Economiza horas</h3><p>Chega de procurar ideia pela internet na véspera. Tudo organizado em um só arquivo.</p></div></div>
+      <div class="tagw"><div class="gt"><div class="ic">♻️</div><h3>Use todo ano</h3><p>O arquivo é seu: imprima de novo no próximo Natal e em qualquer reunião de família.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ideas">
+  <div class="wrap">
+    <h2>Onde usar</h2>
+    <p class="lead">Do almoço de Natal à sala de aula, tem um jogo para cada situação.</p>
+    <div class="posts">
+      <div class="post"><div class="stamp" aria-hidden="true">🎄</div><b>Ceia e almoço de Natal</b><span>Verdade ou desafio, prêmios da família e mímica para reunir todas as gerações em volta da mesa.</span></div>
+      <div class="post"><div class="stamp" aria-hidden="true">✏️</div><b>Escola e reforço</b><span>Atividades de fim de ano: caça-palavras, cruzadas, sudoku e colorir.</span></div>
+      <div class="post"><div class="stamp" aria-hidden="true">🚗</div><b>Viagem e tardes de chuva</b><span>Labirintos, 7 erros e ligue os pontos para ocupar as crianças com lápis e papel.</span></div>
+      <div class="post"><div class="stamp" aria-hidden="true">🎁</div><b>Amigo secreto</b><span>Fichas dos participantes e etiquetas de presente já prontas.</span></div>
+      <div class="post"><div class="stamp" aria-hidden="true">🏆</div><b>Olimpíada de Natal</b><span>Some pontos em vários jogos no placar e premie o campeão com um diploma.</span></div>
+      <div class="post"><div class="stamp" aria-hidden="true">⛪</div><b>Igreja e comunidade</b><span>Cartas e dinâmicas para grupos grandes, com várias cópias impressas.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="oferta" id="oferta">
+  <div class="wrap">
+    <div style="text-align:center"><span class="eyebrow">Oferta de Natal</span></div>
+    <h2>Escolha o seu plano</h2>
+    <p class="lead">Pagamento único. Você recebe o PDF logo após a confirmação do pagamento.</p>
+    <div class="plans">
+      <div class="offer basic">
+        <div class="tag">Só os jogos</div>
+        <div class="in">
+          <h3>Plano Jogos</h3>
+          <p class="psub">27 jogos de Natal para imprimir</p>
+          <div class="price"><div class="por"><small>R$</small><span id="precoJogos">10,90</span></div><div class="un">pagamento único</div></div>
+          <ul class="inc">
+            <li><b>27 jogos</b> prontos para imprimir</li>
+            <li>12 brincadeiras em família</li>
+            <li>Gabaritos de todos os jogos</li>
+            <li>Desenhos para colorir, cartinha e diploma</li>
+            <li class="no">250 dinâmicas de Natal</li>
+            <li>Garantia de <span data-g>7</span> dias</li>
+          </ul>
+          <a class="btn ghost cta-jogos" href="#oferta">Quero só os jogos</a>
+        </div>
+      </div>
+      <div class="offer best">
+        <div class="tag">★ Recomendado: o pacote mais completo</div>
+        <div class="in">
+          <h3>Plano Completo</h3>
+          <p class="psub">27 jogos + 250 dinâmicas de Natal</p>
+          <div class="price"><div class="por"><small>R$</small><span id="precoCompleto">15,90</span></div><div class="un">pagamento único, sem mensalidade</div></div>
+          <ul class="inc">
+            <li><b>27 jogos</b> prontos para imprimir</li>
+            <li><b>+ 250 dinâmicas de Natal</b> em 10 categorias</li>
+            <li>12 brincadeiras em família</li>
+            <li>Gabaritos de todos os jogos</li>
+            <li>Desenhos para colorir, cartinha e diploma</li>
+            <li>Baixe e imprima quantas vezes quiser</li>
+            <li>Garantia de <span data-g>7</span> dias</li>
+          </ul>
+          <a class="btn red cta-completo" href="#oferta">Quero o Completo</a>
+          <div class="secure">Só <b>R$ <span id="dif">5,00</span> a mais</b> que o Plano Jogos  •  🔒 Compra segura</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="garantia">
+  <div class="wrap">
+    <div class="guar">
+      <div class="seal"><div><b data-g>7</b><span>dias de garantia</span></div></div>
+      <div>
+        <h2>Risco zero para você</h2>
+        <p>Baixe, imprima e jogue. Se por qualquer motivo o material não for o que você esperava, peça o reembolso em até <b><span data-g>7</span> dias</b> após a compra e devolvemos o valor integral. Sem perguntas e sem burocracia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--cream)">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <p class="lead">Ainda com dúvida? Veja as respostas mais comuns.</p>
+    <div class="faq">
+      <details><summary>Como recebo o material?</summary><p>Logo após a confirmação do pagamento, o acesso ao PDF é liberado no e-mail usado na compra. Você pode baixar e imprimir quando quiser.</p></details>
+      <details><summary>É um produto físico?</summary><p>Não. É um material digital em PDF, para você imprimir em casa ou em uma gráfica. Nada é enviado pelos Correios.</p></details>
+      <details><summary>Preciso de impressora colorida?</summary><p>Não é obrigatório. Os jogos funcionam bem em preto e branco, mas ficam mais bonitos coloridos. As páginas de colorir têm fundo branco para economizar tinta.</p></details>
+      <details><summary>Serve para crianças e idosos?</summary><p>Sim. Tem jogos bem simples, como memória, mico e jogo da velha, e desafios mais difíceis, como cruzadas, sudoku e labirinto difícil. Dá para jogar com várias idades juntas.</p></details>
+      <details><summary>Quantas pessoas podem jogar?</summary><p>De 1 a 16 pessoas, dependendo do jogo. Alguns são individuais, como labirinto e ligue os pontos, e outros são em grupo, como bingo, quiz e mímica.</p></details>
+      <details><summary>Qual a diferença entre os planos?</summary><p>O Plano Jogos traz os 27 jogos. O Plano Completo traz os mesmos 27 jogos e mais 250 dinâmicas de Natal, organizadas em 10 categorias.</p></details>
+      <details><summary>Como funciona o pagamento?</summary><p>É um pagamento único, sem mensalidade. As formas de pagamento aparecem na tela de compra.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem <span data-g>7</span> dias de garantia. É só pedir o reembolso dentro do prazo e o valor é devolvido integralmente.</p></details>
+      <details><summary>Posso revender ou compartilhar o arquivo?</summary><p>O material é para uso pessoal, familiar e educacional. Não é permitido revender, redistribuir ou compartilhar o arquivo.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="snow" id="snow2" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>O Natal passa rápido.<br><em>As lembranças ficam.</em></h2>
+    <p>Reúna a família em volta da mesa, desligue as telas por uma noite e crie momentos de riso que todo mundo vai lembrar.</p>
+    <a class="btn cta" href="#oferta">Quero o Plano Completo <small>27 jogos + 250 dinâmicas • Download imediato • Garantia de <span data-g>7</span> dias</small></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>Pacote de Jogos de Natal</b>
+    <div>Material digital para impressão. Nenhum produto físico será enviado.</div>
+    <div>Contato: <span id="email">contato@seudominio.com</span></div>
+    <div>Este site não faz parte do Facebook, do Instagram nem da Meta Platforms, Inc., e não é endossado por eles.</div>
+    <div>© <span id="ano">2026</span> Pacote de Jogos de Natal. Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div class="p">Completo: 27 jogos + 250 dinâmicas<b>R$ <span id="precoS">15,90</span></b></div>
+  <a class="btn cta" href="#oferta">Quero o Completo</a>
+</div>
+
+<script>
+// ===================== CONFIGURAÇÃO =====================
+const CONFIG = {
+  checkoutCompleto: "#oferta",   // TROQUE pelo link de pagamento do Plano Completo (27 jogos + 250 dinâmicas)
+  checkoutJogos: "#oferta",      // TROQUE pelo link de pagamento do Plano Jogos (só os 27 jogos)
+  precoCompleto: "15,90",
+  precoJogos: "10,90",
+  garantiaDias: 7,
+  email: "contato@seudominio.com"
+};
+// ========================================================
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  // preços, e-mail, garantia
+  $('#precoCompleto').textContent=CONFIG.precoCompleto; $('#precoS').textContent=CONFIG.precoCompleto; $('#precoJogos').textContent=CONFIG.precoJogos;
+  var num=function(v){return parseFloat(v.replace(',','.'))}; $('#dif').textContent=(num(CONFIG.precoCompleto)-num(CONFIG.precoJogos)).toFixed(2).replace('.',',');
+  $('#email').textContent=CONFIG.email; $('#ano').textContent=new Date().getFullYear();
+  document.querySelectorAll('[data-g]').forEach(function(e){e.textContent=CONFIG.garantiaDias});
+  // botões de compra: o hero e a barra fixa rolam até a oferta; o botão da oferta e o final vão ao checkout
+  function link(sel,go){document.querySelectorAll(sel).forEach(function(a){a.setAttribute('href',go); if(go.indexOf('http')===0){a.setAttribute('target','_blank'); a.setAttribute('rel','noopener')}})}
+  link('.cta-completo, .final .cta, .sticky .cta', CONFIG.checkoutCompleto); link('.cta-jogos', CONFIG.checkoutJogos);
+  // neve
+  function snow(id,n){var el=document.getElementById(id); if(!el)return; for(var i=0;i<n;i++){var f=document.createElement('i'); var s=2+Math.random()*5; f.style.cssText='left:'+Math.random()*100+'%;width:'+s+'px;height:'+s+'px;opacity:'+(.3+Math.random()*.6)+';animation-duration:'+(7+Math.random()*10)+'s;animation-delay:-'+Math.random()*14+'s'; el.appendChild(f)}}
+  snow('snow',26); snow('snow2',16);
+  // contagem regressiva da oferta (até 24/12, 23:59, horário de Brasília)
+  var fim=new Date('2026-12-24T23:59:59-03:00').getTime();
+  function pad(n){return (n<10?'0':'')+n}
+  function tick(){var r=Math.max(0,fim-Date.now()), d=Math.floor(r/864e5), h=Math.floor(r/36e5)%24, m=Math.floor(r/6e4)%60, x=Math.floor(r/1e3)%60;
+    document.getElementById('cdD').textContent=pad(d);document.getElementById('cdH').textContent=pad(h);document.getElementById('cdM').textContent=pad(m);document.getElementById('cdS').textContent=pad(x)}
+  tick(); setInterval(tick,1000);
+  // carrossel automático: duplica as páginas para o loop infinito
+  var mt=document.getElementById('mtrack');
+  Array.prototype.slice.call(mt.children).forEach(function(f){var c=f.cloneNode(true); c.setAttribute('aria-hidden','true'); mt.appendChild(c)});
+  // fio de pisca-pisca com lâmpadas
+  var cols=['#FF3B4E','#FFD34D','#3DDC84','#4FA3FF'];
+  document.querySelectorAll('.pair').forEach(function(p,pi){
+    var ns='http://www.w3.org/2000/svg', sv=document.createElementNS(ns,'svg'); sv.setAttribute('class','wire'); sv.setAttribute('viewBox','0 0 100 70'); sv.setAttribute('preserveAspectRatio','none');
+    var pa=document.createElementNS(ns,'path'); pa.setAttribute('d','M0 8 Q50 64 100 8'); sv.appendChild(pa); p.insertBefore(sv,p.firstChild);
+    for(var k=1;k<12;k++){var t=k/12; if(Math.abs(t-.25)<.05||Math.abs(t-.75)<.05)continue; var y=(1-t)*(1-t)*8+2*t*(1-t)*64+t*t*8;
+      var b=document.createElement('i'); b.className='bulb'; b.style.left=(t*100)+'%'; b.style.top=y+'px'; b.style.setProperty('--b',cols[(k+pi)%4]); b.style.setProperty('--dl',(-Math.random()*2.4)+'s'); p.appendChild(b)}
+  });
+  // virar cartões: toque no celular, Enter/Espaço no teclado
+  var touch=window.matchMedia('(hover: none)').matches;
+  document.querySelectorAll('.flip').forEach(function(f){
+    f.addEventListener('click',function(){ if(touch) f.classList.toggle('on') });
+    f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault(); f.classList.toggle('on')} });
+  });
+  // barra fixa só após o hero
+  var st=$('#sticky'), hero=$('#topo');
+  function chk(){var past=window.scrollY>hero.offsetHeight-80; var offer=$('#oferta').getBoundingClientRect(); var inOffer=offer.top<innerHeight*.6 && offer.bottom>0; st.classList.toggle('show',past&&!inOffer)}
+  window.addEventListener('scroll',chk,{passive:true}); chk();
+})();
+</script>
+</body>
+</html>
