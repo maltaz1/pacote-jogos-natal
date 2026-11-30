@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel · Pacote de Jogos de Natal</title>
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#080E24; --bg2:#0D1633; --card:#121B3A; --card2:#17224A; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --ink:#EEF2FF; --ink2:#A3AED0; --ink3:#6F7BA3;
+  --gold:#F5C938; --red:#C8102E;
+  /* séries categóricas validadas (modo escuro): azul, laranja, água */
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05;
+  --good:#00a888; --bad:#eb6263;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(51,140,237,.16),transparent 60%),radial-gradient(700px 420px at -5% 0%,rgba(200,16,46,.13),transparent 60%);background-attachment:fixed;-webkit-font-smoothing:antialiased}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snow i{position:absolute;top:-10px;background:#fff;border-radius:50%;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:22px 20px 60px}
+.hide{display:none!important}
+
+/* topo */
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#d3213c,#8e0a22);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 24px rgba(200,16,46,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.brand h1{font-size:18px;font-weight:700;letter-spacing:-.2px}
+.brand p{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.live{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(0,168,136,.12);border:1px solid rgba(0,168,136,.3);font-size:13px;font-weight:600;color:#7be3cf}
+.live i{width:9px;height:9px;border-radius:50%;background:#19d3ad;box-shadow:0 0 0 0 rgba(25,211,173,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(25,211,173,0)}100%{box-shadow:0 0 0 0 rgba(25,211,173,0)}}
+.chips{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);padding:5px;border-radius:999px}
+.chip{border:0;background:transparent;color:var(--ink2);font:600 13px 'Poppins',sans-serif;padding:8px 15px;border-radius:999px;cursor:pointer;transition:.15s}
+.chip:hover{color:var(--ink)}
+.chip.on{background:linear-gradient(180deg,#e0243f,#b50d29);color:#fff;box-shadow:0 4px 14px rgba(200,16,46,.4)}
+.ghost{border:1px solid var(--line2);background:transparent;color:var(--ink2);font:600 13px 'Poppins',sans-serif;padding:9px 15px;border-radius:999px;cursor:pointer}
+.ghost:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+.demo{background:linear-gradient(90deg,rgba(245,201,56,.16),rgba(245,201,56,.05));border:1px solid rgba(245,201,56,.35);color:#f7dc7e;padding:10px 16px;border-radius:12px;font-size:13px;margin-bottom:18px}
+
+/* cartões */
+.grid{display:grid;gap:16px}.grid>*,.form>*{min-width:0}
+.kpis{grid-template-columns:repeat(6,1fr);margin-bottom:16px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:20px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card h2{font-size:15px;font-weight:700;letter-spacing:-.1px}
+.card .sub{font-size:12.5px;color:var(--ink2);margin:3px 0 16px}
+.kpi .lab{font-size:12px;color:var(--ink2);font-weight:500;display:flex;align-items:center;gap:7px}
+.kpi .lab b{width:8px;height:8px;border-radius:3px;display:inline-block}
+.kpi .num{font-size:30px;font-weight:700;letter-spacing:-.8px;margin-top:8px;line-height:1.1}
+.kpi .note{font-size:12px;color:var(--ink3);margin-top:7px}
+.kpi .note em{font-style:normal;color:#7be3cf;font-weight:600}
+.two{grid-template-columns:1.55fr 1fr;margin-bottom:16px}
+.two-b{grid-template-columns:1.2fr 1fr;margin-bottom:16px}
+.three{grid-template-columns:repeat(3,1fr);margin-bottom:16px}
+
+/* gráficos */
+svg text{font-family:'Poppins',sans-serif}
+.tip{position:absolute;pointer-events:none;background:#0B1230;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55;box-shadow:0 12px 30px rgba(0,0,0,.5);z-index:5;opacity:0;transition:opacity .1s;min-width:140px}
+.tip b{display:block;font-size:12px;color:var(--ink2);font-weight:600;margin-bottom:3px}
+.tip span{display:flex;justify-content:space-between;gap:16px}
+.tip span i{font-style:normal;font-weight:700}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--ink2);margin-bottom:6px}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* funil */
+.fun{display:grid;gap:9px}
+.fr{display:grid;grid-template-columns:150px 1fr 74px;align-items:center;gap:12px;font-size:13px}
+.fr .t{color:var(--ink2);font-weight:500}
+.fr .bar{height:26px;background:rgba(255,255,255,.05);border-radius:8px;overflow:hidden}
+.fr .bar i{display:block;height:100%;border-radius:8px 4px 4px 8px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.fr .v{text-align:right;font-weight:700}
+.fr .v small{display:block;font-weight:500;font-size:11px;color:var(--ink3)}
+.drop{font-size:11px;color:var(--bad);margin:-3px 0 0 162px}
+
+/* onde pararam */
+.sec{display:grid;grid-template-columns:150px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.sec:last-child{border:0}
+.sec .n{font-weight:600}
+.sec .n small{display:block;color:var(--ink3);font-weight:500;font-size:11px}
+.sec .tr{height:8px;background:rgba(255,255,255,.06);border-radius:6px;position:relative}
+.sec .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--s1);border-radius:6px}
+.badge{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(235,98,99,.14);color:#ff9d9e;white-space:nowrap}
+.badge.top{background:rgba(231,102,36,.2);color:#ffb184;box-shadow:inset 0 0 0 1px rgba(231,102,36,.5)}
+.badge.z{background:rgba(255,255,255,.05);color:var(--ink3)}
+
+/* listas / barras */
+.hb{display:grid;gap:11px}
+.hb .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:13px}
+.hb .r .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.hb .r .vv{font-weight:700}
+.hb .r .b{grid-column:1/-1;height:7px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden}
+.hb .r .b i{display:block;height:100%;border-radius:6px;background:var(--s1)}
+.hb.g .r .b i{background:var(--s3)}
+.empty{color:var(--ink3);font-size:13px;padding:18px 0}
+
+/* tabela */
+.tw{overflow:auto;margin:0 -6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:900px}
+th{font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink3);font-weight:600;text-align:right;padding:10px 8px;border-bottom:1px solid var(--line2);line-height:1.3}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2),th:nth-child(3),td:nth-child(3){text-align:left}
+td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+tr:hover td{background:rgba(255,255,255,.03)}
+td .pill{display:inline-block;padding:3px 9px;border-radius:8px;background:rgba(51,140,237,.15);color:#8fc2f7;font-weight:600;font-size:12px}
+td.good{color:#7be3cf;font-weight:700}
+
+/* horas */
+.hours{display:flex;align-items:flex-end;gap:4px;height:110px}
+.hours i{flex:1;background:var(--s1);border-radius:4px 4px 0 0;min-height:3px;position:relative;opacity:.9}
+.hours i:hover{opacity:1;filter:brightness(1.2)}
+.hl{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3);margin-top:6px}
+
+/* formulários */
+.form{display:grid;grid-template-columns:1.15fr 1fr 1.2fr .8fr auto;gap:10px;align-items:end}
+.form label{font-size:11.5px;color:var(--ink2);display:block;margin-bottom:5px;font-weight:500}
+input{width:100%;background:#0B1230;border:1px solid var(--line2);color:var(--ink);padding:11px 12px;border-radius:11px;font:500 13.5px 'Poppins',sans-serif;outline:0}
+input:focus{border-color:var(--s1);box-shadow:0 0 0 3px rgba(51,140,237,.25)}
+.btn{border:0;background:linear-gradient(180deg,#e0243f,#b50d29);color:#fff;font:700 13.5px 'Poppins',sans-serif;padding:12px 20px;border-radius:11px;cursor:pointer;box-shadow:0 6px 18px rgba(200,16,46,.35)}
+.btn:hover{filter:brightness(1.08)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#0B1230;border:1px solid var(--line2);border-radius:11px;padding:12px 14px;color:#cfe0ff;word-break:break-all;position:relative}
+.x{background:none;border:0;color:var(--ink3);cursor:pointer;font-size:16px}
+.x:hover{color:var(--bad)}
+
+/* login */
+.login{max-width:400px;margin:12vh auto 0;text-align:center}
+.login .logo{margin:0 auto 18px;width:64px;height:64px;font-size:32px;border-radius:20px}
+.login h1{font-size:22px;font-weight:700}
+.login p{color:var(--ink2);font-size:14px;margin:8px 0 22px}
+.login input{text-align:center;margin-bottom:12px;padding:14px}
+.login .btn{width:100%;padding:14px}
+.err{color:var(--bad);font-size:13px;margin-top:12px;min-height:18px}
+.setup{max-width:640px;margin:10vh auto 0;text-align:left}
+.setup ol{padding-left:20px;line-height:2;color:var(--ink2);font-size:14px}
+.setup code{background:#0B1230;padding:2px 7px;border-radius:6px;color:#cfe0ff}
+
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.two,.two-b{grid-template-columns:1fr}.three{grid-template-columns:1fr}.form{grid-template-columns:1fr 1fr}.form .btn{grid-column:1/-1}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi .num{font-size:25px}.fr{grid-template-columns:104px 1fr 62px}.drop{margin-left:116px}.sec{grid-template-columns:1fr auto}.sec .tr{grid-column:1/-1;order:3}.wrap{padding:16px 12px 50px}.chips{width:100%;overflow:auto}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<div class="wrap">
+
+  <!-- configuração pendente -->
+  <div id="vSetup" class="hide setup card">
+    <h1 style="font-size:20px;margin-bottom:6px">Falta ligar ao banco de dados</h1>
+    <p style="color:var(--ink2);font-size:14px;margin-bottom:14px">Este painel está pronto. Para receber dados reais:</p>
+    <ol>
+      <li>Crie o projeto no Supabase e rode o arquivo <code>analytics/schema.sql</code>.</li>
+      <li>Cole a <code>URL</code> e a chave <code>anon</code> em <code>painel.html</code> e em <code>track.js</code>.</li>
+      <li>Envie para o GitHub e abra este endereço de novo.</li>
+    </ol>
+    <p style="margin-top:18px"><button class="btn" onclick="location.search='?demo=1'">Ver demonstração com dados de exemplo</button></p>
+  </div>
+
+  <!-- login -->
+  <div id="vLogin" class="hide login">
+    <div class="logo">🎄</div>
+    <h1>Painel do Pacote de Natal</h1>
+    <p>Digite a senha para ver as visitas, os cliques e onde as pessoas pararam.</p>
+    <input id="pw" type="password" placeholder="Senha" autocomplete="current-password">
+    <button class="btn" id="go">Entrar</button>
+    <div class="err" id="err"></div>
+  </div>
+
+  <!-- painel -->
+  <div id="vApp" class="hide">
+    <div class="top">
+      <div class="brand"><div class="logo">🎄</div><div><h1>Pacote de Jogos de Natal</h1><p id="rangeLabel">Painel de desempenho</p></div></div>
+      <div class="live" id="live"><i></i><span id="liveN">0 ao vivo</span></div>
+      <div class="chips" id="chips">
+        <button class="chip" data-r="today">Hoje</button><button class="chip" data-r="yesterday">Ontem</button>
+        <button class="chip on" data-r="7">7 dias</button><button class="chip" data-r="30">30 dias</button><button class="chip" data-r="all">Tudo</button>
+      </div>
+      <button class="ghost" id="btnOut">Sair</button>
+    </div>
+    <div class="demo hide" id="demoBar">Modo demonstração: estes números são de exemplo, só para você ver o visual do painel.</div>
+
+    <div class="grid kpis" id="kpis"></div>
+
+    <div class="grid two">
+      <div class="card"><h2 id="tsTitle">Visitas por dia</h2><div class="sub" id="tsSub">Passe o mouse para ver cliques e compras de cada dia</div><div id="ts" style="position:relative"></div></div>
+      <div class="card"><h2>Funil de vendas</h2><div class="sub">Do primeiro acesso até a compra</div><div class="fun" id="fun"></div></div>
+    </div>
+
+    <div class="grid two-b">
+      <div class="card"><h2>Onde as pessoas pararam</h2><div class="sub">Na ordem da página: quantos chegaram em cada parte e quantos saíram ali</div><div id="secs"></div></div>
+      <div class="card"><h2>Cliques por botão</h2><div class="sub">Quais botões mais levam ao checkout</div><div class="hb" id="clicks"></div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px"><h2>Anúncios e campanhas</h2><div class="sub">Compare cada criativo: quem clica, quem lê até o fim e quanto cada clique custa</div><div class="tw"><table id="camp"></table></div></div>
+
+    <div class="grid three">
+      <div class="card"><h2>Horários de pico</h2><div class="sub">Visitas por hora do dia</div><div id="hours"></div></div>
+      <div class="card"><h2>Dispositivos</h2><div class="sub">De onde as pessoas acessam</div><div class="hb" id="dev"></div></div>
+      <div class="card"><h2>Origem do tráfego</h2><div class="sub">Instagram, Facebook, direto…</div><div class="hb g" id="src"></div></div>
+    </div>
+
+    <div class="grid two-b">
+      <div class="card"><h2>Gasto por anúncio</h2><div class="sub">Registre quanto gastou no dia para ver o custo por clique e por compra</div>
+        <div class="form">
+          <div><label>Dia</label><input type="date" id="fDay"></div>
+          <div><label>Campanha (utm_campaign)</label><input id="fCamp" placeholder="ex.: natal"></div>
+          <div><label>Anúncio (utm_content)</label><input id="fCont" placeholder="ex.: video1"></div>
+          <div><label>Gasto (R$)</label><input id="fAmt" type="number" step="0.01" min="0" placeholder="10,00"></div>
+          <button class="btn" id="fSave">Salvar</button>
+        </div>
+        <div id="spendList" style="margin-top:16px"></div>
+      </div>
+      <div class="card"><h2>Link com origem (UTM)</h2><div class="sub">Cole isto em <b>Parâmetros de URL</b> do anúncio no Meta, para o painel saber de qual anúncio veio cada visita</div>
+        <div class="mono" id="utmStr">utm_source=facebook&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}&utm_term={{adset.name}}</div>
+        <p style="margin-top:12px"><button class="ghost" id="cpUtm">Copiar parâmetros</button></p>
+        <div class="sub" style="margin-top:16px;margin-bottom:6px">Para testar o site sem contar o seu acesso</div>
+        <div class="mono" id="noTrack"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= CONFIGURAÇÃO ================= */
+const CFG = { url: 'COLE_AQUI_A_URL_DO_SUPABASE', key: 'COLE_AQUI_A_CHAVE_ANON_PUBLICA' };
+/* ================================================= */
+const $ = s => document.querySelector(s);
+const DEMO = /[?&]demo=1/.test(location.search);
+const configured = CFG.url.startsWith('http');
+const nf = new Intl.NumberFormat('pt-BR');
+const money = v => 'R$ ' + (+v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pct = (a, b) => b > 0 ? Math.round(a / b * 1000) / 10 : 0;
+const pctS = v => (v % 1 ? v.toFixed(1) : v).toString().replace('.', ',') + '%';
+const dur = s => s >= 60 ? Math.floor(s / 60) + 'min ' + String(Math.round(s % 60)).padStart(2, '0') + 's' : Math.round(s) + 's';
+const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const SEC_LABEL = { hero: ['Topo da página', 'primeira tela'], jogos: ['Jogos do pacote', 'cartões e jogos'], previa: ['Prévia das páginas', 'carrossel'], beneficios: ['Benefícios', 'etiquetas'], ideias: ['Ideias de uso', 'cartões postais'], oferta: ['Planos e preços', 'onde está o botão'], garantia: ['Garantia', '7 dias'], perguntas: ['Perguntas frequentes', 'FAQ'], final: ['Chamada final', 'último botão'] };
+let PW = sessionStorage.getItem('pn_pw') || '', RANGE = '7', DATA = null, timer = null;
+
+/* neve de fundo */
+(function () { const el = $('#snow'); for (let i = 0; i < 28; i++) { const f = document.createElement('i'), s = 2 + Math.random() * 3.5; f.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;opacity:${.12 + Math.random() * .3};animation-duration:${14 + Math.random() * 18}s;animation-delay:-${Math.random() * 30}s`; el.appendChild(f); } })();
+
+/* ---------- API ---------- */
+async function rpc(fn, body) {
+  const r = await fetch(CFG.url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CFG.key, Authorization: 'Bearer ' + CFG.key }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.message || 'erro ' + r.status);
+  return j;
+}
+function rangeDates() {
+  const now = new Date(), d0 = new Date(now); d0.setHours(0, 0, 0, 0);
+  if (RANGE === 'today') return [d0, new Date(now.getTime() + 3600e3)];
+  if (RANGE === 'yesterday') return [new Date(d0.getTime() - 864e5), d0];
+  if (RANGE === 'all') return [new Date('2026-01-01'), new Date(now.getTime() + 3600e3)];
+  return [new Date(d0.getTime() - (+RANGE - 1) * 864e5), new Date(now.getTime() + 3600e3)];
+}
+
+/* ---------- dados de exemplo ---------- */
+function demoData() {
+  const days = 7, today = new Date(), rnd = (a, b) => Math.round(a + Math.random() * (b - a));
+  const daily = [], pd = []; let S = 0, C = 0, P = 0;
+  for (let i = days - 1; i >= 0; i--) { const d = new Date(today.getTime() - i * 864e5), k = d.toISOString().slice(0, 10), ss = rnd(90, 240) + (days - i) * 14, ck = Math.round(ss * (.13 + Math.random() * .05)), pu = Math.round(ck * (.2 + Math.random() * .12)); daily.push({ day: k, sessions: ss, checkouts: ck }); pd.push({ day: k, n: pu }); S += ss; C += ck; P += pu; }
+  const f = [S, Math.round(S * .82), Math.round(S * .61), Math.round(S * .4), Math.round(S * .27), C, P];
+  const names = ['Visitas', 'Rolaram 25%', 'Rolaram 50%', 'Rolaram 75%', 'Chegaram ao fim', 'Clicaram no checkout', 'Compraram'];
+  const secs = [['hero', 1, .97, .14], ['jogos', 3, .78, .09], ['previa', 2, .6, .07], ['beneficios', 4, .46, .05], ['ideias', 5, .4, .03], ['oferta', 6, .33, .04], ['garantia', 7, .2, .03], ['perguntas', 8, .17, .02], ['final', 9, .12, .02]]
+    .map(([n, o, r, l]) => ({ name: n, reached: Math.round(S * r), left: Math.round(S * l), ord: o }));
+  const camps = [['facebook', 'natal-jogos', 'video1-dinamicas', .46, 21.5], ['facebook', 'natal-jogos', 'video2-desconectar', .3, 14], ['facebook', 'natal-jogos', 'imagem-250', .2, 14]].map(([s, c, ct, sh, sp]) => {
+    const ss = Math.round(S * sh * .9), ck = Math.round(ss * (.1 + Math.random() * .08)); return { source: s, campaign: c, content: ct, sessions: ss, checkouts: ck, avg_secs: rnd(38, 80), avg_scroll: rnd(45, 70), purchases: Math.round(ck * .25), spend: sp }; });
+  camps.push({ source: '(direto)', campaign: '(sem campanha)', content: '-', sessions: Math.round(S * .04), checkouts: 4, avg_secs: 51, avg_scroll: 55, purchases: 1, spend: 0 });
+  return {
+    kpis: { visitors: Math.round(S * .86), sessions: S, avg_secs: 58, avg_scroll: 63, checkouts: C, purchases: P, live: 7 }, funnel: names.map((label, i) => ({ label, n: f[i] })), sections: secs,
+    clicks: [{ name: 'plano completo — oferta: plano completo', type: 'checkout', n: Math.round(C * .34) }, { name: 'plano completo — barra fixa', type: 'checkout', n: Math.round(C * .27) }, { name: 'plano completo — topo (hero)', type: 'checkout', n: Math.round(C * .2) }, { name: 'plano jogos — oferta: plano jogos', type: 'checkout', n: Math.round(C * .1) }, { name: 'plano completo — final da página', type: 'checkout', n: Math.round(C * .09) }, { name: 'topo (hero) → #pacote', type: 'click', n: 61 }, { name: 'barra do topo', type: 'click', n: 22 }].map(x => ({ ...x, sessions: x.n })),
+    campaigns: camps, daily, purchases_daily: pd, hours: Array.from({ length: 24 }, (_, h) => ({ h, n: Math.round(8 + 60 * Math.exp(-Math.pow((h - 21) / 3.2, 2)) + 22 * Math.exp(-Math.pow((h - 12.5) / 2.6, 2)) + Math.random() * 6) })),
+    devices: [{ name: 'celular', n: Math.round(S * .89) }, { name: 'computador', n: Math.round(S * .09) }, { name: 'tablet', n: Math.round(S * .02) }],
+    sources: [{ name: 'facebook', n: Math.round(S * .93) }, { name: '(direto)', n: Math.round(S * .05) }, { name: 'instagram.com', n: Math.round(S * .02) }],
+    spend_rows: [{ id: 1, day: daily[days - 1].day, campaign: 'natal-jogos', content: 'video1-dinamicas', amount: 10 }, { id: 2, day: daily[days - 1].day, campaign: 'natal-jogos', content: 'video2-desconectar', amount: 10 }, { id: 3, day: daily[days - 1].day, campaign: 'natal-jogos', content: 'imagem-250', amount: 10 }]
+  };
+}
+
+/* ---------- renderização ---------- */
+function kpis(d) {
+  const k = d.kpis, ck = k.checkouts, pu = k.purchases;
+  const items = [
+    ['Visitas', nf.format(k.sessions), `${nf.format(k.visitors)} pessoas diferentes`, 's1'],
+    ['Cliques no checkout', nf.format(ck), `<em>${pctS(pct(ck, k.sessions))}</em> das visitas`, 's3'],
+    ['Compras', nf.format(pu), `<em>${pctS(pct(pu, k.sessions))}</em> das visitas`, 's3'],
+    ['Tempo médio na página', dur(k.avg_secs), 'só conta aba aberta', 's1'],
+    ['Rolagem média', k.avg_scroll + '%', 'quanto da página leram', 's1'],
+    ['Custo por clique', ...(() => { const sp = (d.campaigns || []).reduce((a, c) => a + (+c.spend || 0), 0); return [sp > 0 && ck > 0 ? money(sp / ck) : '—', sp > 0 ? `gasto ${money(sp)}` : 'registre o gasto abaixo']; })(), 's4']
+  ];
+  $('#kpis').innerHTML = items.map(([l, n, no, c]) => `<div class="card kpi"><div class="lab"><b style="background:var(--${c})"></b>${l}</div><div class="num">${n}</div><div class="note">${no}</div></div>`).join('');
+  $('#liveN').textContent = (k.live || 0) + (k.live === 1 ? ' pessoa ao vivo' : ' ao vivo');
+}
+
+function areaChart(el, pts, opts) {
+  const W = Math.max(330, Math.min(760, el.clientWidth || 760)), H = Math.round(W * (W < 500 ? .78 : .43)), L = 40, R = 14, T = 14, B = 34, iw = W - L - R, ih = H - T - B;
+  if (!pts.length) { el.innerHTML = '<div class="empty">Sem visitas neste período ainda.</div>'; return; }
+  const max = Math.max(4, ...pts.map(p => p.v)), nice = Math.ceil(max / 4) * 4, x = i => L + (pts.length === 1 ? iw / 2 : i * iw / (pts.length - 1)), y = v => T + ih - v / nice * ih;
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(p.v).toFixed(1)).join(' ');
+  const area = line + ` L${x(pts.length - 1)} ${T + ih} L${x(0)} ${T + ih} Z`;
+  let g = '';
+  for (let i = 0; i <= 4; i++) { const v = nice / 4 * i, yy = y(v); g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.07)"/><text x="${L - 8}" y="${yy + 4}" fill="#6F7BA3" font-size="11" text-anchor="end">${nf.format(Math.round(v))}</text>`; }
+  const step = Math.ceil(pts.length / 8);
+  pts.forEach((p, i) => { if (i % step === 0 || i === pts.length - 1) g += `<text x="${x(i)}" y="${H - 10}" fill="#A3AED0" font-size="11.5" text-anchor="middle">${p.l}</text>`; });
+  const dots = pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.v)}" r="4" fill="#338ced" stroke="#121B3A" stroke-width="2"/>`).join('');
+  const hit = pts.map((p, i) => { const w = iw / Math.max(1, pts.length - 1); return `<rect data-i="${i}" x="${x(i) - w / 2}" y="${T}" width="${w}" height="${ih}" fill="transparent"/>`; }).join('');
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${opts.aria}"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#338ced" stop-opacity=".38"/><stop offset="1" stop-color="#338ced" stop-opacity="0"/></linearGradient></defs>${g}<path d="${area}" fill="url(#ga)"/><path d="${line}" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${dots}<line id="xh" y1="${T}" y2="${T + ih}" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 4" style="display:none"/>${hit}</svg><div class="tip" id="tip"></div>`;
+  const tip = el.querySelector('#tip'), xh = el.querySelector('#xh'), svg = el.querySelector('svg');
+  el.querySelectorAll('rect[data-i]').forEach(r => {
+    r.addEventListener('mousemove', e => { const p = pts[+r.dataset.i], b = svg.getBoundingClientRect(), px = x(+r.dataset.i) / W * b.width;
+      xh.style.display = ''; xh.setAttribute('x1', x(+r.dataset.i)); xh.setAttribute('x2', x(+r.dataset.i));
+      tip.innerHTML = `<b>${p.t}</b><span>Visitas <i>${nf.format(p.v)}</i></span>${p.extra.map(([k, v]) => `<span>${k} <i>${v}</i></span>`).join('')}`; tip.style.opacity = 1;
+      tip.style.left = Math.min(b.width - 170, Math.max(0, px + 14)) + 'px'; tip.style.top = '10px'; });
+    r.addEventListener('mouseleave', () => { tip.style.opacity = 0; xh.style.display = 'none'; });
+  });
+}
+
+function renderTs(d) {
+  const today = RANGE === 'today' || RANGE === 'yesterday';
+  $('#tsTitle').textContent = today ? 'Visitas por hora' : 'Visitas por dia';
+  const pmap = {}; (d.purchases_daily || []).forEach(p => pmap[p.day] = p.n);
+  let pts;
+  if (today) { const m = {}; (d.hours || []).forEach(h => m[h.h] = h.n); pts = Array.from({ length: 24 }, (_, h) => ({ l: h + 'h', t: h + 'h às ' + h + ':59', v: m[h] || 0, extra: [] })); }
+  else pts = (d.daily || []).map(p => { const dt = new Date(p.day + 'T12:00:00'); return { l: dt.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }), t: dt.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' }), v: p.sessions, extra: [['Cliques no checkout', nf.format(p.checkouts)], ['Compras', nf.format(pmap[p.day] || 0)]] }; });
+  $('#tsSub').textContent = today ? 'Em que horas as pessoas entraram' : 'Passe o mouse para ver cliques e compras de cada dia';
+  areaChart($('#ts'), pts, { aria: $('#tsTitle').textContent });
+}
+
+function renderFunnel(d) {
+  const f = d.funnel || [], top = f[0] ? f[0].n : 0;
+  let h = '';
+  f.forEach((s, i) => {
+    const w = top ? Math.max(1.5, s.n / top * 100) : 0, c = i >= 5 ? 'var(--s3)' : 'var(--s1)', prev = i ? f[i - 1].n : 0, lost = i && prev ? Math.round((1 - s.n / prev) * 100) : 0;
+    h += `<div class="fr"><div class="t">${s.label}</div><div class="bar"><i style="width:${w}%;background:${c}"></i></div><div class="v">${nf.format(s.n)}<small>${pctS(pct(s.n, top))}</small></div></div>`;
+    if (i && i < f.length - 1 && lost >= 30 && i !== 5) h += `<div class="drop">perderam ${lost}% aqui</div>`;
+  });
+  $('#fun').innerHTML = h || '<div class="empty">Sem dados ainda.</div>';
+}
+
+function renderSecs(d) {
+  const s = (d.sections || []).slice().sort((a, b) => a.ord - b.ord), total = d.kpis.sessions || 1, maxLeft = Math.max(0, ...s.map(x => x.left));
+  if (!s.length) { $('#secs').innerHTML = '<div class="empty">Ainda sem dados de rolagem.</div>'; return; }
+  $('#secs').innerHTML = s.map(x => {
+    const lb = SEC_LABEL[x.name] || [x.name, ''], top = x.left === maxLeft && maxLeft > 0;
+    return `<div class="sec"><div class="n">${lb[0]}<small>${lb[1]}</small></div><div class="tr" title="${nf.format(x.reached)} chegaram"><i style="width:${Math.min(100, x.reached / total * 100)}%"></i></div><div style="text-align:right"><div style="font-size:12px;color:var(--ink2);margin-bottom:5px">${nf.format(x.reached)} chegaram · ${pctS(pct(x.reached, total))}</div><span class="badge ${top ? 'top' : x.left ? '' : 'z'}">${top ? '⚠ ' : ''}${nf.format(x.left)} saíram aqui</span></div></div>`;
+  }).join('');
+}
+
+function bars(el, rows, cls) {
+  const max = Math.max(1, ...rows.map(r => r.v));
+  el.innerHTML = rows.length ? rows.map(r => `<div class="r"><div class="tx" title="${esc(r.t)}">${esc(r.t)}</div><div class="vv">${nf.format(r.v)}${r.s ? ` <span style="font-weight:500;color:var(--ink3);font-size:11.5px">${r.s}</span>` : ''}</div><div class="b"><i style="width:${r.v / max * 100}%"></i></div></div>`).join('') : '<div class="empty">Sem dados ainda.</div>';
+}
+
+function renderCamp(d) {
+  const c = d.campaigns || [];
+  const th = ['Origem', 'Campanha', 'Anúncio', 'Visitas', 'Cliques checkout', 'Taxa de clique', 'Compras', 'Tempo médio', 'Rolagem', 'Gasto', 'Custo/clique', 'Custo/compra'];
+  $('#camp').innerHTML = `<thead><tr>${th.map(t => `<th>${t}</th>`).join('')}</tr></thead><tbody>` + (c.length ? c.map(r => {
+    const tx = pct(r.checkouts, r.sessions), sp = +r.spend || 0;
+    return `<tr><td><span class="pill">${esc(r.source)}</span></td><td>${esc(r.campaign)}</td><td>${esc(r.content)}</td><td>${nf.format(r.sessions)}</td><td>${nf.format(r.checkouts)}</td><td class="${tx >= 12 ? 'good' : ''}">${pctS(tx)}</td><td>${nf.format(r.purchases)}</td><td>${dur(r.avg_secs)}</td><td>${r.avg_scroll}%</td><td>${sp ? money(sp) : '—'}</td><td>${sp && r.checkouts ? money(sp / r.checkouts) : '—'}</td><td>${sp && r.purchases ? money(sp / r.purchases) : '—'}</td></tr>`;
+  }).join('') : `<tr><td colspan="${th.length}" style="text-align:center;color:var(--ink3);padding:26px">Sem dados ainda. Use os parâmetros UTM nos anúncios para ver cada criativo aqui.</td></tr>`) + '</tbody>';
+}
+
+function renderHours(d) {
+  const m = {}; (d.hours || []).forEach(h => m[h.h] = h.n); const max = Math.max(1, ...Object.values(m), 1);
+  $('#hours').innerHTML = `<div class="hours">${Array.from({ length: 24 }, (_, h) => `<i style="height:${Math.max(3, (m[h] || 0) / max * 100)}%" title="${h}h: ${m[h] || 0} visitas"></i>`).join('')}</div><div class="hl"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>23h</span></div>`;
+}
+
+function renderSpend(d) {
+  const r = d.spend_rows || [];
+  $('#spendList').innerHTML = r.length ? r.slice(0, 8).map(x => `<div style="display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:13px"><span style="color:var(--ink3);width:78px">${new Date(x.day + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.campaign || '—')} · ${esc(x.content || '—')}</span><b>${money(x.amount)}</b><button class="x" data-id="${x.id}" title="Apagar">✕</button></div>`).join('') : '<div class="empty">Nenhum gasto registrado ainda.</div>';
+  $('#spendList').querySelectorAll('.x').forEach(b => b.onclick = async () => { if (DEMO) return alert('Na demonstração não dá para apagar.'); await rpc('pn_delete_spend', { p_pw: PW, p_id: +b.dataset.id }); load(); });
+}
+
+function render(d) {
+  DATA = d; kpis(d); renderTs(d); renderFunnel(d); renderSecs(d); renderCamp(d); renderHours(d); renderSpend(d);
+  bars($('#clicks'), (d.clicks || []).slice(0, 8).map(c => ({ t: c.name, v: c.n, s: c.type === 'checkout' ? 'checkout' : 'clique' })));
+  bars($('#dev'), (d.devices || []).map(x => ({ t: x.name, v: x.n, s: pctS(pct(x.n, d.kpis.sessions)) })));
+  bars($('#src'), (d.sources || []).map(x => ({ t: x.name, v: x.n, s: pctS(pct(x.n, d.kpis.sessions)) })));
+  const [a, b] = rangeDates(), f = x => x.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
+  $('#rangeLabel').textContent = RANGE === 'today' ? 'Hoje' : RANGE === 'yesterday' ? 'Ontem' : RANGE === 'all' ? 'Todo o período' : `${f(a)} a ${f(new Date())}`;
+}
+
+/* ---------- fluxo ---------- */
+function show(v) { ['vSetup', 'vLogin', 'vApp'].forEach(k => $('#' + k).classList.toggle('hide', k !== v)); }
+async function load() {
+  try {
+    const d = DEMO ? demoData() : await rpc('pn_dashboard', { p_pw: PW, p_from: rangeDates()[0].toISOString(), p_to: rangeDates()[1].toISOString() });
+    render(d);
+  } catch (e) {
+    if (/senha/i.test(e.message)) { sessionStorage.removeItem('pn_pw'); PW = ''; show('vLogin'); $('#err').textContent = 'Senha incorreta.'; }
+    else { console.error(e); $('#kpis').innerHTML = `<div class="card" style="grid-column:1/-1;color:var(--bad)">Não consegui carregar os dados: ${esc(e.message)}</div>`; }
+  }
+}
+function start() { show('vApp'); $('#demoBar').classList.toggle('hide', !DEMO); $('#noTrack').textContent = location.origin.replace('painel', '') + '/?notrack=1'; load(); clearInterval(timer); timer = setInterval(() => { if (!document.hidden && !DEMO) load(); }, 30000); }
+$('#chips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; RANGE = b.dataset.r; document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); load(); };
+$('#btnOut').onclick = () => { sessionStorage.removeItem('pn_pw'); PW = ''; clearInterval(timer); if (DEMO) location.search = ''; else show('vLogin'); };
+$('#go').onclick = async () => { const p = $('#pw').value; if (!p) return; $('#err').textContent = ''; try { const ok = await rpc('pn_login', { p_pw: p }); if (ok === true) { PW = p; sessionStorage.setItem('pn_pw', p); start(); } else $('#err').textContent = 'Senha incorreta.'; } catch (e) { $('#err').textContent = e.message; } };
+$('#pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('#go').click(); });
+$('#cpUtm').onclick = () => { navigator.clipboard.writeText($('#utmStr').textContent); $('#cpUtm').textContent = 'Copiado ✓'; setTimeout(() => $('#cpUtm').textContent = 'Copiar parâmetros', 1800); };
+$('#fDay').value = new Date().toISOString().slice(0, 10);
+$('#fSave').onclick = async () => {
+  const amt = parseFloat(String($('#fAmt').value).replace(',', '.')); if (!(amt >= 0) || !$('#fDay').value) return alert('Preencha o dia e o gasto.');
+  if (DEMO) return alert('Na demonstração não salva. No painel real, isso grava o gasto.');
+  try { await rpc('pn_save_spend', { p_pw: PW, p_day: $('#fDay').value, p_campaign: $('#fCamp').value.trim(), p_content: $('#fCont').value.trim(), p_amount: amt }); $('#fAmt').value = ''; load(); } catch (e) { alert(e.message); }
+};
+if (DEMO) start(); else if (!configured) show('vSetup'); else if (PW) start(); else show('vLogin');
+</script>
+</body>
+</html>
