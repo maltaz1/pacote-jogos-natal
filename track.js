@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   // >>> PREENCHA depois de criar o projeto no Supabase (Project Settings > API)
-  var CFG = { url: 'COLE_AQUI_A_URL_DO_SUPABASE', key: 'COLE_AQUI_A_CHAVE_ANON_PUBLICA', checkoutHost: 'pay.cakto.com.br' };
+  var CFG = { url: 'https://aotwrwhpmcelxemdsete.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFvdHdyd2hwbWNlbHhlbWRzZXRlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNDk2OTMsImV4cCI6MjExMTYyNTY5M30.cfOVCVdpuKes5M8I3j1JG6K9yQG_k_jZKMlYZRRUyRU', checkoutHost: 'pay.cakto.com.br' };
   if (CFG.url.indexOf('http') !== 0) return;                       // ainda não configurado: não faz nada
   if (navigator.webdriver || /bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent)) return;
   if (/[?&]notrack=1/.test(location.search)) { try { localStorage.setItem('pn_off', '1'); } catch (e) {} }
