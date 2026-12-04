@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pacote de Jogos de Natal: 27 jogos + 250 dinâmicas para a família</title>
 <meta name="description" content="27 jogos de Natal para imprimir + 250 dinâmicas para a família: bingo, quiz, verdade ou desafio, desenhe e adivinhe, amigo secreto e muito mais. Download imediato.">
+<link rel="preload" as="image" href="img/cover.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <!--
   ============ CONFIGURAÇÃO (edite aqui) ============
   Troque os 2 links de checkout (Completo e Jogos), os preços e o e-mail na constante CONFIG, no final deste arquivo.
@@ -22,7 +25,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Poppins',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 section{padding:72px 0}
@@ -263,7 +266,7 @@ footer b{color:#fff}
   .hero .wrap{grid-template-columns:1fr;text-align:center}
   .hero p.sub{margin-left:auto;margin-right:auto}
   .ticks,.stats{justify-content:center}
-  .mock{min-height:380px;order:-1}
+  .mock{min-height:340px;order:0;margin-top:8px}
   .guar{grid-template-columns:1fr;text-align:center}.guar h2{text-align:center}.seal{margin:0 auto}
   .sticky{display:flex}
   .plans{grid-template-columns:1fr;max-width:520px}.offer.best{order:-1;transform:none}
@@ -275,7 +278,11 @@ footer b{color:#fff}
 }
 @media(max-width:560px){
   .btn{width:100%}
-  .hero{padding-top:36px}
+  .hero{padding-top:28px}
+  .hero .wrap{gap:24px}
+  .hero p.sub{font-size:16px;margin-top:12px}
+  .hero .ticks{margin:16px 0 20px;gap:8px 16px;font-size:13px}
+  .hero .stats{display:none}
   .tags{grid-template-columns:1fr 1fr;gap:14px}
   .gt{padding:36px 12px 20px}.gt p{font-size:13px}.gt h3{font-size:15px}
   .posts{grid-template-columns:1fr}
@@ -310,7 +317,7 @@ footer b{color:#fff}
 fbq('init', '1933697660980560');
 fbq('track', 'PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1933697660980560&ev=PageView&noscript=1"/></noscript>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1933697660980560&ev=PageView&noscript=1" loading="lazy" decoding="async"/></noscript>
 <!-- End Meta Pixel Code -->
 <script src="track.js" defer></script>
 </head>
@@ -326,7 +333,7 @@ fbq('track', 'PageView');
       <h1><em>27 jogos + 250 dinâmicas</em> de Natal para a família toda brincar junta</h1>
       <p class="sub">Bingo, dominó, quiz, verdade ou desafio, desenhe e adivinhe e muito mais, além de 250 dinâmicas prontas para a ceia, o amigo secreto e a festa da escola. Baixe, imprima e transforme o Natal em risadas, de crianças a avós.</p>
       <div class="ticks"><span>Download imediato</span><span>Pagamento único</span><span>Garantia de <b data-g>7</b> dias</span></div>
-      <a class="btn cta" href="#oferta">Quero o meu pacote <small>Chega em seu e-mail em minutos</small></a>
+      <a class="btn cta" href="#oferta">Quero o meu pacote <small>R$ <span class="pc">15,90</span> • Download imediato</small></a>
       <div class="stats">
         <div><b>27</b><span>jogos</span></div>
         <div><b>250</b><span>dinâmicas</span></div>
@@ -334,9 +341,9 @@ fbq('track', 'PageView');
     </div>
     <div class="mock" aria-hidden="false">
       <div class="glow"></div>
-      <img class="side s1" src="img/pg4.jpg" alt="Cartelas de bingo de Natal" loading="lazy">
-      <img class="main" src="img/cover.jpg" alt="Capa do Pacote de Jogos de Natal">
-      <img class="side s2" src="img/pg28.jpg" alt="Labirinto de Natal" loading="lazy">
+      <img class="side s1" src="img/pg4.webp" alt="Cartelas de bingo de Natal" loading="lazy" width="600" height="848" decoding="async">
+      <img class="main" src="img/cover.webp" alt="Capa do Pacote de Jogos de Natal" width="600" height="848" fetchpriority="high" decoding="async">
+      <img class="side s2" src="img/pg28.webp" alt="Labirinto de Natal" loading="lazy" width="600" height="848" decoding="async">
     </div>
   </div>
   <div class="hills"></div>
@@ -355,11 +362,11 @@ fbq('track', 'PageView');
             <div class="in">
               <div class="face front">
                 <div class="top"><span>Nº 01</span><span>Mesa</span></div>
-                <div class="art"><img src="img/ch_santa.png" alt=""></div>
+                <div class="art"><img src="img/ch_santa.webp" alt="" width="280" height="360" loading="lazy" decoding="async"></div>
                 <h3>Jogos de mesa</h3>
                 <div class="row"><span class="qt">6 jogos</span><span class="turn"><span>Vire</span></span></div>
               </div>
-              <div class="face back"><img class="wm" src="img/ch_santa.png" alt=""><h4>Jogos de mesa</h4><ul><li>Bingo com 16 cartelas</li><li>Dominó com 28 peças</li><li>Trilha com dado</li><li>Memória com 12 pares</li><li>Mico com 26 cartas + o Mico</li><li>Jogo da Velha</li></ul></div>
+              <div class="face back"><img class="wm" src="img/ch_santa.webp" alt="" width="280" height="360" loading="lazy" decoding="async"><h4>Jogos de mesa</h4><ul><li>Bingo com 16 cartelas</li><li>Dominó com 28 peças</li><li>Trilha com dado</li><li>Memória com 12 pares</li><li>Mico com 26 cartas + o Mico</li><li>Jogo da Velha</li></ul></div>
             </div>
           </div>
         </div></div>
@@ -369,11 +376,11 @@ fbq('track', 'PageView');
             <div class="in">
               <div class="face front">
                 <div class="top"><span>Nº 02</span><span>Papel</span></div>
-                <div class="art"><img src="img/el_tree.png" alt=""></div>
+                <div class="art"><img src="img/el_tree.webp" alt="" width="311" height="360" loading="lazy" decoding="async"></div>
                 <h3>Papel e lápis</h3>
                 <div class="row"><span class="qt">9 jogos</span><span class="turn"><span>Vire</span></span></div>
               </div>
-              <div class="face back"><img class="wm" src="img/el_tree.png" alt=""><h4>Papel e lápis</h4><ul><li>Caça-palavras em 3 níveis</li><li>Palavras cruzadas</li><li>Palavras embaralhadas</li><li>Sudoku com figuras</li><li>Labirintos (fácil a difícil)</li><li>Ligue os pontos</li><li>Jogo dos 7 erros</li><li>Qual é a sombra?</li><li>Quantos tem?</li></ul></div>
+              <div class="face back"><img class="wm" src="img/el_tree.webp" alt="" width="311" height="360" loading="lazy" decoding="async"><h4>Papel e lápis</h4><ul><li>Caça-palavras em 3 níveis</li><li>Palavras cruzadas</li><li>Palavras embaralhadas</li><li>Sudoku com figuras</li><li>Labirintos (fácil a difícil)</li><li>Ligue os pontos</li><li>Jogo dos 7 erros</li><li>Qual é a sombra?</li><li>Quantos tem?</li></ul></div>
             </div>
           </div>
         </div></div>
@@ -385,11 +392,11 @@ fbq('track', 'PageView');
             <div class="in">
               <div class="face front">
                 <div class="top"><span>Nº 03</span><span>Família</span></div>
-                <div class="art"><img src="img/ch_snowman.png" alt=""></div>
+                <div class="art"><img src="img/ch_snowman.webp" alt="" width="284" height="360" loading="lazy" decoding="async"></div>
                 <h3>Em grupo</h3>
                 <div class="row"><span class="qt">12 jogos</span><span class="turn"><span>Vire</span></span></div>
               </div>
-              <div class="face back"><img class="wm" src="img/ch_snowman.png" alt=""><h4>Em grupo</h4><ul><li>Quiz com 20 perguntas</li><li>Mímica, Desafios e Quem sou eu?</li><li>Verdade ou Desafio</li><li>Desenhe e Adivinhe</li><li>Encontre Alguém Que...</li><li>Duas Verdades e Uma Mentira</li><li>Prêmios da Família</li><li>Carta para o Próximo Natal</li><li>Caça ao tesouro e Amigo secreto</li></ul></div>
+              <div class="face back"><img class="wm" src="img/ch_snowman.webp" alt="" width="284" height="360" loading="lazy" decoding="async"><h4>Em grupo</h4><ul><li>Quiz com 20 perguntas</li><li>Mímica, Desafios e Quem sou eu?</li><li>Verdade ou Desafio</li><li>Desenhe e Adivinhe</li><li>Encontre Alguém Que...</li><li>Duas Verdades e Uma Mentira</li><li>Prêmios da Família</li><li>Carta para o Próximo Natal</li><li>Caça ao tesouro e Amigo secreto</li></ul></div>
             </div>
           </div>
         </div></div>
@@ -399,11 +406,11 @@ fbq('track', 'PageView');
             <div class="in">
               <div class="face front">
                 <div class="top"><span>Nº 04</span><span>Bônus</span></div>
-                <div class="art"><img src="img/el_star.png" alt=""></div>
+                <div class="art"><img src="img/el_star.webp" alt="" width="290" height="270" loading="lazy" decoding="async"></div>
                 <h3>Extras</h3>
                 <div class="row"><span class="qt">5 extras</span><span class="turn"><span>Vire</span></span></div>
               </div>
-              <div class="face back"><img class="wm" src="img/el_star.png" alt=""><h4>Extras</h4><ul><li>8 desenhos para colorir</li><li>Cartinha ao Papai Noel</li><li>Diploma de Campeão(ã)</li><li>Gabaritos de todos os jogos</li><li>Sumário e guia de uso</li></ul></div>
+              <div class="face back"><img class="wm" src="img/el_star.webp" alt="" width="290" height="270" loading="lazy" decoding="async"><h4>Extras</h4><ul><li>8 desenhos para colorir</li><li>Cartinha ao Papai Noel</li><li>Diploma de Campeão(ã)</li><li>Gabaritos de todos os jogos</li><li>Sumário e guia de uso</li></ul></div>
             </div>
           </div>
         </div></div>
@@ -416,7 +423,7 @@ fbq('track', 'PageView');
         <h3>+ 250 dinâmicas de Natal</h3>
         <p>10 categorias com 25 dinâmicas cada. Todas trazem o número de pessoas, o tempo, o material e o passo a passo para jogar.</p>
       </div>
-      <div class="dimg"><img src="img/din_p62.jpg" alt="Página de dinâmicas de quebra-gelo" loading="lazy"><img src="img/din_p61.jpg" alt="Índice das 250 dinâmicas" loading="lazy"></div>
+      <div class="dimg"><img src="img/din_p62.webp" alt="Página de dinâmicas de quebra-gelo" loading="lazy" width="600" height="848" decoding="async"><img src="img/din_p61.webp" alt="Índice das 250 dinâmicas" loading="lazy" width="600" height="848" decoding="async"></div>
     </div>
   </div>
   <div class="wrap">  <div class="ctabox"><a class="btn cta" href="#oferta">Quero os 27 jogos + 250 dinâmicas</a><p class="ctasub">27 jogos + 250 dinâmicas por R$ <span class="pc">15,90</span> &nbsp;•&nbsp; Download imediato</p></div></div>
@@ -429,27 +436,27 @@ fbq('track', 'PageView');
   </div>
   <div class="marquee" aria-label="Prévia das páginas do pacote">
     <div class="mtrack" id="mtrack">
-        <figure class="pol"><img src="img/fam_p52.jpg" alt="Verdade ou Desafio"><figcaption>Verdade ou Desafio</figcaption></figure>
-        <figure class="pol"><img src="img/fam_p55.jpg" alt="Desenhe e Adivinhe"><figcaption>Desenhe e Adivinhe</figcaption></figure>
-        <figure class="pol"><img src="img/fam_p57.jpg" alt="Prêmios da Família"><figcaption>Prêmios da Família</figcaption></figure>
-        <figure class="pol"><img src="img/din_p61.jpg" alt="250 Dinâmicas de Natal"><figcaption>250 Dinâmicas de Natal</figcaption></figure>
-        <figure class="pol"><img src="img/din_p62.jpg" alt="Dinâmicas de quebra-gelo"><figcaption>Dinâmicas: Quebra-gelo</figcaption></figure>
-        <figure class="pol"><img src="img/fam_p50.jpg" alt="Encontre Alguém Que..."><figcaption>Encontre Alguém Que...</figcaption></figure>
-        <figure class="pol"><img src="img/fam_p49.jpg" alt="Duas Verdades e Uma Mentira"><figcaption>Duas Verdades e Uma Mentira</figcaption></figure>
-        <figure class="pol"><img src="img/fam_p41.jpg" alt="Mímica de Natal"><figcaption>Mímica de Natal</figcaption></figure>
-        <figure class="pol"><img src="img/fam_p53.jpg" alt="Cartas de Desafio"><figcaption>Cartas de Desafio</figcaption></figure>
-        <figure class="pol"><img src="img/fam_p58.jpg" alt="Carta para o Próximo Natal"><figcaption>Carta para o Próximo Natal</figcaption></figure>
-        <figure class="pol"><img src="img/din_p92.jpg" alt="Dinâmicas para as crianças"><figcaption>Dinâmicas: Crianças</figcaption></figure>
-        <figure class="pol"><img src="img/din_p102.jpg" alt="Dinâmicas de gratidão"><figcaption>Dinâmicas: Gratidão</figcaption></figure>
-        <figure class="pol"><img src="img/fam_p56.jpg" alt="Votação dos Prêmios"><figcaption>Votação dos Prêmios</figcaption></figure>
-        <figure class="pol"><img src="img/fam_p37.jpg" alt="Quiz de Natal"><figcaption>Quiz de Natal</figcaption></figure>
-        <figure class="pol"><img src="img/pg4.jpg" alt="Bingo de Natal"><figcaption>Bingo de Natal</figcaption></figure>
-        <figure class="pol"><img src="img/fam_p54.jpg" alt="Placar do Desenhe e Adivinhe"><figcaption>Placar do Desenhe e Adivinhe</figcaption></figure>
-        <figure class="pol"><img src="img/fam_p47.jpg" alt="Amigo Secreto"><figcaption>Amigo Secreto</figcaption></figure>
-        <figure class="pol"><img src="img/fam_p59.jpg" alt="Selos da Cápsula do Tempo"><figcaption>Selos da Cápsula do Tempo</figcaption></figure>
-        <figure class="pol"><img src="img/pg9.jpg" alt="Dominó de Natal"><figcaption>Dominó de Natal</figcaption></figure>
-        <figure class="pol"><img src="img/pg50.jpg" alt="Para Colorir"><figcaption>Para Colorir</figcaption></figure>
-        <figure class="pol"><img src="img/pg59.jpg" alt="Diploma de Campeão(ã)"><figcaption>Diploma de Campeão(ã)</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p52.webp" alt="Verdade ou Desafio" width="600" height="848" loading="lazy" decoding="async"><figcaption>Verdade ou Desafio</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p55.webp" alt="Desenhe e Adivinhe" width="600" height="848" loading="lazy" decoding="async"><figcaption>Desenhe e Adivinhe</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p57.webp" alt="Prêmios da Família" width="600" height="848" loading="lazy" decoding="async"><figcaption>Prêmios da Família</figcaption></figure>
+        <figure class="pol"><img src="img/din_p61.webp" alt="250 Dinâmicas de Natal" width="600" height="848" loading="lazy" decoding="async"><figcaption>250 Dinâmicas de Natal</figcaption></figure>
+        <figure class="pol"><img src="img/din_p62.webp" alt="Dinâmicas de quebra-gelo" width="600" height="848" loading="lazy" decoding="async"><figcaption>Dinâmicas: Quebra-gelo</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p50.webp" alt="Encontre Alguém Que..." width="600" height="848" loading="lazy" decoding="async"><figcaption>Encontre Alguém Que...</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p49.webp" alt="Duas Verdades e Uma Mentira" width="600" height="848" loading="lazy" decoding="async"><figcaption>Duas Verdades e Uma Mentira</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p41.webp" alt="Mímica de Natal" width="600" height="848" loading="lazy" decoding="async"><figcaption>Mímica de Natal</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p53.webp" alt="Cartas de Desafio" width="600" height="848" loading="lazy" decoding="async"><figcaption>Cartas de Desafio</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p58.webp" alt="Carta para o Próximo Natal" width="600" height="848" loading="lazy" decoding="async"><figcaption>Carta para o Próximo Natal</figcaption></figure>
+        <figure class="pol"><img src="img/din_p92.webp" alt="Dinâmicas para as crianças" width="600" height="848" loading="lazy" decoding="async"><figcaption>Dinâmicas: Crianças</figcaption></figure>
+        <figure class="pol"><img src="img/din_p102.webp" alt="Dinâmicas de gratidão" width="600" height="848" loading="lazy" decoding="async"><figcaption>Dinâmicas: Gratidão</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p56.webp" alt="Votação dos Prêmios" width="600" height="848" loading="lazy" decoding="async"><figcaption>Votação dos Prêmios</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p37.webp" alt="Quiz de Natal" width="600" height="848" loading="lazy" decoding="async"><figcaption>Quiz de Natal</figcaption></figure>
+        <figure class="pol"><img src="img/pg4.webp" alt="Bingo de Natal" width="600" height="848" loading="lazy" decoding="async"><figcaption>Bingo de Natal</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p54.webp" alt="Placar do Desenhe e Adivinhe" width="600" height="848" loading="lazy" decoding="async"><figcaption>Placar do Desenhe e Adivinhe</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p47.webp" alt="Amigo Secreto" width="600" height="848" loading="lazy" decoding="async"><figcaption>Amigo Secreto</figcaption></figure>
+        <figure class="pol"><img src="img/fam_p59.webp" alt="Selos da Cápsula do Tempo" width="600" height="848" loading="lazy" decoding="async"><figcaption>Selos da Cápsula do Tempo</figcaption></figure>
+        <figure class="pol"><img src="img/pg9.webp" alt="Dominó de Natal" width="600" height="848" loading="lazy" decoding="async"><figcaption>Dominó de Natal</figcaption></figure>
+        <figure class="pol"><img src="img/pg50.webp" alt="Para Colorir" width="600" height="848" loading="lazy" decoding="async"><figcaption>Para Colorir</figcaption></figure>
+        <figure class="pol"><img src="img/pg59.webp" alt="Diploma de Campeão(ã)" width="600" height="848" loading="lazy" decoding="async"><figcaption>Diploma de Campeão(ã)</figcaption></figure>
     </div>
   </div>
   <div class="wrap">  <div class="ctabox dark"><a class="btn cta" href="#oferta">Quero jogar com a minha família</a><p class="ctasub">27 jogos + 250 dinâmicas por R$ <span class="pc">15,90</span> &nbsp;•&nbsp; Download imediato</p></div></div>
